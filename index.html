@@ -1,0 +1,3368 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BS03 Learn – Prüfungsvorbereitung Lernfeld-Klausur (Köchin / Koch)</title>
+  <meta name="description" content="Kompakte, kostenlose Lern-App für die Lernfeld-Klausur an der BS03 Hamburg (2. Lehrjahr Köchin/Koch): Lernzettel, Karteikarten, Quiz & Klausur-Simulation, Fachrechnen-Trainer und Glossar zu Fisch, Fleisch, Saucen & Fonds.">
+  <meta name="theme-color" content="#111315">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="BS03 Learn – Lernfeld-Klausur Vorbereitung">
+  <meta property="og:description" content="Lernzettel, Karteikarten, Klausur-Simulation und Fachrechnen-Trainer für Fisch, Fleisch, Saucen & Fonds (BS03 Hamburg).">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:image" content="assets/og-thumb.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="BS03 Learn – Kulinarischer Arbeitsplatz mit Kupferpfanne, Kochmesser und Notizbuch">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="BS03 Learn – Lernfeld-Klausur Vorbereitung">
+  <meta name="twitter:description" content="Lernzettel, Karteikarten, Klausur-Simulation und Fachrechnen-Trainer für die BS03 Hamburg.">
+  <meta name="twitter:image" content="assets/og-thumb.jpg">
+
+  <!-- Inline SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23171a1e'/%3E%3Cpath d='M18 44h28M22 44V28a10 10 0 0 1 20 0v16M28 20a4 4 0 0 1 8 0' fill='none' stroke='%23c88a4b' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+
+  <style>
+    :root {
+      --bg: #111315;
+      --bg-elevated: #171a1e;
+      --bg-card: #1d2126;
+      --bg-card-hover: #23282f;
+      --bg-input: #14171a;
+      --border: #2c323b;
+      --border-strong: #3b4350;
+
+      --text: #ebe6dc;
+      --text-muted: #a6a095;
+      --text-dim: #7b766d;
+
+      --accent: #c88a4b;
+      --accent-hover: #d89b5c;
+      --accent-soft: rgba(200, 138, 75, 0.14);
+      --accent-border: rgba(200, 138, 75, 0.35);
+
+      --herb: #6b9b78;
+      --herb-soft: rgba(107, 155, 120, 0.15);
+      --herb-border: rgba(107, 155, 120, 0.38);
+
+      --danger: #c95d5d;
+      --danger-soft: rgba(201, 93, 93, 0.15);
+      --danger-border: rgba(201, 93, 93, 0.38);
+
+      --warn: #d4a04a;
+      --warn-soft: rgba(212, 160, 74, 0.14);
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.28);
+      --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.5);
+
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-serif: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+      --font-mono: ui-monospace, "Cascadia Code", "SF Mono", Consolas, monospace;
+
+      --sidebar-w: 256px;
+      --bottom-nav-h: 66px;
+      --transition: 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse 80% 50% at 15% 0%, rgba(200, 138, 75, 0.06), transparent 60%),
+        radial-gradient(ellipse 60% 40% at 85% 100%, rgba(107, 155, 120, 0.05), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 {
+      margin: 0;
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--text);
+    }
+
+    h1, h2 {
+      font-family: var(--font-serif);
+      letter-spacing: -0.01em;
+    }
+
+    p { margin: 0; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    button, input {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* App Shell Layout */
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Desktop Sidebar */
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: var(--sidebar-w);
+      background: var(--bg-elevated);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      padding: 20px 14px;
+      z-index: 40;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 4px 8px 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      display: grid;
+      place-items: center;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-family: var(--font-serif);
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+    }
+
+    .nav-btn {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      color: var(--text-muted);
+      font-size: 0.93rem;
+      font-weight: 500;
+      text-align: left;
+      transition: background var(--transition), color var(--transition);
+    }
+
+    .nav-btn:hover {
+      background: var(--bg-card);
+      color: var(--text);
+    }
+
+    .nav-btn[aria-current="page"] {
+      background: var(--accent-soft);
+      color: var(--accent-hover);
+      border: 1px solid var(--accent-border);
+    }
+
+    .nav-btn svg {
+      width: 19px;
+      height: 19px;
+      flex-shrink: 0;
+    }
+
+    .sidebar-footer {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .readiness-mini {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+    }
+
+    .readiness-mini-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .readiness-mini-head strong {
+      color: var(--text);
+      font-family: var(--font-mono);
+    }
+
+    .progress-bar {
+      height: 6px;
+      background: var(--bg-input);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--herb));
+      border-radius: 999px;
+      transition: width 320ms ease;
+    }
+
+    /* Mobile Top Bar */
+    .mobile-header {
+      display: none;
+      position: sticky;
+      top: 0;
+      z-index: 35;
+      background: rgba(23, 26, 30, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .mobile-header .brand {
+      padding: 0;
+      margin: 0;
+      border: none;
+    }
+
+    .mobile-header .brand-mark {
+      width: 32px;
+      height: 32px;
+    }
+
+    /* Mobile Bottom Tab Bar */
+    .bottom-nav {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: var(--bottom-nav-h);
+      background: rgba(23, 26, 30, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      z-index: 45;
+      padding: 4px 4px env(safe-area-inset-bottom, 4px);
+    }
+
+    .bottom-nav-inner {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      height: 100%;
+      gap: 2px;
+    }
+
+    .bottom-tab {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      min-height: 44px;
+      padding: 4px 2px;
+      border-radius: 8px;
+      color: var(--text-muted);
+      font-size: 0.65rem;
+      font-weight: 500;
+      line-height: 1.1;
+      text-align: center;
+      transition: color var(--transition), background var(--transition);
+    }
+
+    .bottom-tab svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .bottom-tab[aria-current="page"] {
+      color: var(--accent-hover);
+      background: var(--accent-soft);
+    }
+
+    /* Main Content Area */
+    .main-content {
+      flex: 1;
+      margin-left: var(--sidebar-w);
+      min-width: 0;
+      padding: 32px 36px 56px;
+      max-width: 1160px;
+    }
+
+    .view-header {
+      margin-bottom: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .view-kicker {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .view-title {
+      font-size: clamp(1.55rem, 2.5vw, 2.05rem);
+      margin-bottom: 6px;
+    }
+
+    .view-subtitle {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      max-width: 68ch;
+    }
+
+    /* Cards & Surfaces */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-subtle {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: var(--radius-sm);
+      font-size: 0.92rem;
+      font-weight: 500;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text);
+      transition: background var(--transition), border-color var(--transition), transform var(--transition), color var(--transition);
+    }
+
+    .btn:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--text-dim);
+    }
+
+    .btn:active { transform: translateY(1px); }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #141210;
+      font-weight: 600;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-herb {
+      background: var(--herb-soft);
+      border-color: var(--herb-border);
+      color: #a6d4b2;
+    }
+
+    .btn-herb:hover {
+      background: rgba(107, 155, 120, 0.24);
+    }
+
+    .btn-danger {
+      background: var(--danger-soft);
+      border-color: var(--danger-border);
+      color: #efb0b0;
+    }
+
+    .btn-danger:hover {
+      background: rgba(201, 93, 93, 0.24);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border-color: transparent;
+      color: var(--text-muted);
+    }
+
+    .btn-ghost:hover {
+      background: var(--bg-card);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-sm {
+      min-height: 38px;
+      padding: 0 12px;
+      font-size: 0.84rem;
+    }
+
+    .btn svg {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+    }
+
+    /* Badges & Pills */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .badge-accent {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent-hover);
+    }
+
+    .badge-herb {
+      background: var(--herb-soft);
+      border-color: var(--herb-border);
+      color: #a6d4b2;
+    }
+
+    .badge-danger {
+      background: var(--danger-soft);
+      border-color: var(--danger-border);
+      color: #efb0b0;
+    }
+
+    /* Skeleton Image Wrapper (Strict Rule) */
+    .img-skeleton {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: #181c20;
+      border-radius: var(--radius-sm);
+    }
+
+    .img-skeleton::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        105deg,
+        transparent 25%,
+        rgba(235, 230, 220, 0.06) 45%,
+        rgba(200, 138, 75, 0.08) 50%,
+        rgba(235, 230, 220, 0.06) 55%,
+        transparent 75%
+      );
+      background-size: 220% 100%;
+      animation: skeleton-shimmer 1.6s infinite linear;
+      transition: opacity 280ms ease;
+    }
+
+    .img-skeleton.is-loaded::before,
+    .img-skeleton.is-error::before {
+      opacity: 0;
+      animation: none;
+    }
+
+    .img-skeleton img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 320ms ease, transform 420ms ease;
+    }
+
+    .img-skeleton.is-loaded img {
+      opacity: 1;
+    }
+
+    .img-skeleton .img-fallback {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      color: var(--text-dim);
+      font-size: 0.82rem;
+      background: var(--bg-elevated);
+    }
+
+    .img-skeleton.is-error .img-fallback {
+      display: flex;
+    }
+
+    @keyframes skeleton-shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    /* Custom Accessible Dropdown (zero native dropdown elements) */
+    .c-dropdown {
+      position: relative;
+      display: inline-block;
+      min-width: 210px;
+      max-width: 100%;
+    }
+
+    .c-dropdown-trigger {
+      width: 100%;
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-input);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.9rem;
+      text-align: left;
+      transition: border-color var(--transition), background var(--transition);
+    }
+
+    .c-dropdown-trigger:hover {
+      border-color: var(--accent-border);
+      background: var(--bg-elevated);
+    }
+
+    .c-dropdown-trigger[aria-expanded="true"] {
+      border-color: var(--accent);
+    }
+
+    .c-dropdown-trigger svg {
+      width: 16px;
+      height: 16px;
+      color: var(--text-muted);
+      transition: transform var(--transition);
+      flex-shrink: 0;
+    }
+
+    .c-dropdown-trigger[aria-expanded="true"] svg {
+      transform: rotate(180deg);
+      color: var(--accent);
+    }
+
+    .c-dropdown-menu {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      right: 0;
+      min-width: 100%;
+      max-height: 280px;
+      overflow-y: auto;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-lg);
+      padding: 5px;
+      z-index: 60;
+      opacity: 0;
+      transform: translateY(-4px);
+      pointer-events: none;
+      transition: opacity 150ms ease, transform 150ms ease;
+    }
+
+    .c-dropdown.is-open .c-dropdown-menu {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .c-dropdown-option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+      min-height: 40px;
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      user-select: none;
+      transition: background 120ms ease, color 120ms ease;
+    }
+
+    .c-dropdown-option:hover,
+    .c-dropdown-option.is-focused {
+      background: var(--bg-card-hover);
+      color: var(--text);
+    }
+
+    .c-dropdown-option[aria-selected="true"] {
+      background: var(--accent-soft);
+      color: var(--accent-hover);
+      font-weight: 600;
+    }
+
+    /* Custom Accessible Modal (Zero native alert/confirm/prompt) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(7, 8, 10, 0.74);
+      backdrop-filter: blur(4px);
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      z-index: 100;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 180ms ease;
+    }
+
+    .modal-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 560px;
+      max-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      transform: translateY(8px) scale(0.98);
+      transition: transform 180ms ease;
+      overflow: hidden;
+    }
+
+    .modal-dialog.modal-wide {
+      max-width: 780px;
+    }
+
+    .modal-backdrop.is-open .modal-dialog {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-body {
+      padding: 20px;
+      overflow-y: auto;
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+
+    .modal-foot {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      background: rgba(0, 0, 0, 0.14);
+    }
+
+    /* Grid Helpers */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .kpi-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .kpi-value {
+      font-family: var(--font-mono);
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.1;
+    }
+
+    .kpi-sub {
+      font-size: 0.76rem;
+      color: var(--text-dim);
+      margin-top: 5px;
+    }
+
+    .topic-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .topic-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color var(--transition), transform var(--transition);
+    }
+
+    .topic-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+
+    .topic-card:hover .img-skeleton.is-loaded img {
+      transform: scale(1.03);
+    }
+
+    .topic-card .img-skeleton {
+      border-radius: 0;
+    }
+
+    .topic-card-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .topic-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .topic-card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 6px;
+    }
+
+    .recommend-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 16px 20px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, rgba(200, 138, 75, 0.12), rgba(29, 33, 38, 0.9));
+      border: 1px solid var(--accent-border);
+      margin-bottom: 22px;
+    }
+
+    /* Segmented Tabs / Pills */
+    .tab-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .pill-btn {
+      min-height: 44px;
+      padding: 0 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all var(--transition);
+    }
+
+    .pill-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .pill-btn.is-active {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent-hover);
+      font-weight: 600;
+    }
+
+    /* Study Sheet Styling */
+    .study-hero {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 22px;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .key-numbers {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .key-num-item {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 11px 13px;
+    }
+
+    .key-num-val {
+      font-family: var(--font-mono);
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--accent-hover);
+      margin-bottom: 2px;
+    }
+
+    .key-num-lbl {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .study-section {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    .study-section h3 {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+
+    .study-bullets {
+      margin: 0;
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      color: #d7d1c6;
+      font-size: 0.94rem;
+    }
+
+    .study-bullets li::marker {
+      color: var(--accent);
+    }
+
+    /* Responsive Data Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin-top: 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      min-width: 420px;
+    }
+
+    table.data-table th,
+    table.data-table td {
+      padding: 10px 13px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    table.data-table th {
+      background: var(--bg-elevated);
+      color: var(--accent-hover);
+      font-weight: 600;
+      font-size: 0.82rem;
+      letter-spacing: 0.02em;
+    }
+
+    table.data-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .traps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .trap-card {
+      background: rgba(212, 160, 74, 0.08);
+      border: 1px solid rgba(212, 160, 74, 0.3);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+    }
+
+    .trap-card h4 {
+      font-size: 0.92rem;
+      color: var(--warn);
+      margin-bottom: 5px;
+    }
+
+    .trap-card p {
+      font-size: 0.86rem;
+      color: #d7d1c6;
+    }
+
+    /* Raw Worksheet Accordion */
+    .raw-doc-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+
+    .raw-doc-toggle {
+      width: 100%;
+      min-height: 54px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: left;
+      color: var(--text);
+      font-weight: 600;
+      transition: background var(--transition);
+    }
+
+    .raw-doc-toggle:hover {
+      background: var(--bg-card-hover);
+    }
+
+    .raw-doc-content {
+      padding: 0 18px 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      color: #cfc9be;
+      font-size: 0.92rem;
+    }
+
+    .raw-doc-content h4 {
+      margin-top: 10px;
+      color: var(--accent-hover);
+      font-size: 1rem;
+    }
+
+    /* Flashcards */
+    .flashcard-stage {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .flashcard-card {
+      min-height: 290px;
+      background: linear-gradient(160deg, var(--bg-card), var(--bg-elevated));
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 28px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: border-color var(--transition), transform var(--transition);
+    }
+
+    .flashcard-card:hover {
+      border-color: var(--accent-border);
+    }
+
+    .flashcard-card.is-flipped {
+      border-color: var(--herb-border);
+      background: linear-gradient(160deg, #1d2421, var(--bg-elevated));
+    }
+
+    .flashcard-body {
+      font-size: 1.12rem;
+      line-height: 1.55;
+      color: var(--text);
+      margin: auto 0;
+    }
+
+    .flashcard-card.is-flipped .flashcard-body {
+      font-size: 1.02rem;
+      color: #e4dfd5;
+    }
+
+    .flashcard-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    /* Quiz & Exam */
+    .quiz-box {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .option-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 18px 0;
+    }
+
+    .option-btn {
+      width: 100%;
+      min-height: 50px;
+      padding: 13px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      color: var(--text);
+      text-align: left;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 0.94rem;
+      transition: border-color var(--transition), background var(--transition);
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--accent-border);
+      background: var(--bg-card-hover);
+    }
+
+    .option-btn.is-selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .option-btn.is-correct {
+      border-color: var(--herb);
+      background: var(--herb-soft);
+      color: #d6f0dd;
+    }
+
+    .option-btn.is-wrong {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+      color: #f6caca;
+    }
+
+    .option-key {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .feedback-box {
+      margin-top: 16px;
+      padding: 15px 17px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      font-size: 0.92rem;
+    }
+
+    .feedback-box.is-ok {
+      background: var(--herb-soft);
+      border-color: var(--herb-border);
+    }
+
+    .feedback-box.is-err {
+      background: var(--danger-soft);
+      border-color: var(--danger-border);
+    }
+
+    /* Inputs */
+    .text-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-input);
+      color: var(--text);
+      font-size: 0.95rem;
+      transition: border-color var(--transition);
+    }
+
+    .text-input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .input-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .input-with-unit {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      max-width: 280px;
+      flex: 1;
+    }
+
+    .unit-tag {
+      padding: 0 12px;
+      min-height: 44px;
+      display: grid;
+      place-items: center;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      color: var(--accent-hover);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* Fachrechnen */
+    .formula-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .formula-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+    }
+
+    .formula-expr {
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      color: var(--accent-hover);
+      background: var(--bg-input);
+      padding: 8px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      margin: 8px 0;
+      overflow-x: auto;
+    }
+
+    .step-list {
+      margin: 10px 0 0;
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.9rem;
+    }
+
+    /* Search & Glossary */
+    .search-result-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: border-color var(--transition);
+    }
+
+    .search-result-card:hover {
+      border-color: var(--accent-border);
+    }
+
+    mark {
+      background: rgba(200, 138, 75, 0.28);
+      color: var(--text);
+      padding: 0 2px;
+      border-radius: 3px;
+    }
+
+    .glossary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 12px;
+    }
+
+    .glossary-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+    }
+
+    .glossary-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .glossary-card h4 {
+      font-family: var(--font-serif);
+      font-size: 1.02rem;
+      color: var(--text);
+    }
+
+    .glossary-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* Toolbar Row */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .timer-pill {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+    }
+
+    .timer-pill.is-low {
+      color: #efb0b0;
+      border-color: var(--danger-border);
+      background: var(--danger-soft);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 959px) {
+      .sidebar { display: none; }
+      .mobile-header { display: flex; }
+      .bottom-nav { display: block; }
+      .main-content {
+        margin-left: 0;
+        padding: 20px 16px calc(var(--bottom-nav-h) + 28px);
+      }
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .study-hero {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .topic-grid {
+        grid-template-columns: 1fr;
+      }
+      .c-dropdown {
+        width: 100%;
+      }
+      .flashcard-card {
+        padding: 22px 18px;
+        min-height: 250px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Desktop Sidebar -->
+    <aside class="sidebar" aria-label="Hauptnavigation">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z"/><line x1="6" y1="17" x2="18" y2="17"/></svg>
+        </div>
+        <div>
+          <div class="brand-title">BS03 Learn</div>
+          <div class="brand-sub">Lernfeld-Klausur · 2. LJ</div>
+        </div>
+      </div>
+
+      <nav class="nav-list" id="desktop-nav"></nav>
+
+      <div class="sidebar-footer">
+        <div class="readiness-mini">
+          <div class="readiness-mini-head">
+            <span>Klausur-Fortschritt</span>
+            <strong id="sidebar-readiness-pct">0 %</strong>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="sidebar-readiness-bar" style="width:0%"></div>
+          </div>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-reset-sidebar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          <span>Fortschritt zurücksetzen</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Mobile Top Header -->
+    <div style="flex:1; min-width:0; display:flex; flex-direction:column;">
+      <header class="mobile-header">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z"/><line x1="6" y1="17" x2="18" y2="17"/></svg>
+          </div>
+          <div>
+            <div class="brand-title" style="font-size:1rem;">BS03 Learn</div>
+            <div class="brand-sub">Lernfeld-Klausur</div>
+          </div>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span class="badge badge-accent" id="mobile-readiness-pct">0 %</span>
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-reset-mobile" aria-label="Fortschritt zurücksetzen" style="padding:0 8px;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="main-content" id="app-main" tabindex="-1"></main>
+    </div>
+
+    <!-- Mobile Bottom Tab Bar -->
+    <nav class="bottom-nav" aria-label="Mobile Navigation">
+      <div class="bottom-nav-inner" id="mobile-nav"></div>
+    </nav>
+  </div>
+
+  <!-- Custom Accessible Modal -->
+  <div class="modal-backdrop" id="modal-backdrop" aria-hidden="true">
+    <div class="modal-dialog" id="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-head">
+        <h3 id="modal-title"></h3>
+        <button type="button" class="btn btn-ghost btn-sm" id="modal-close-btn" aria-label="Dialog schließen" style="min-height:36px; padding:0 8px;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-foot" id="modal-foot"></div>
+    </div>
+  </div>
+
+  <!-- Local Data Scripts (works on Vercel & file://) -->
+  <script src="js/data-resources.js"></script>
+  <script src="js/learning-content.js"></script>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const STORAGE_KEY = "bs03learn_progress_v1";
+      const RESOURCES = window.BS03_RESOURCES || { topics: [], documents: [], stats: {} };
+      const LEARNING = window.BS03_LEARNING || { topics: [], flashcards: [], quizQuestions: [], glossary: [], formulas: [] };
+
+      const ICONS = {
+        dashboard: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>',
+        study: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>',
+        cards: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>',
+        quiz: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>',
+        calc: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="8.01" y2="11"/><line x1="12" y1="11" x2="12.01" y2="11"/><line x1="16" y1="11" x2="16.01" y2="11"/><line x1="8" y1="15" x2="8.01" y2="15"/><line x1="12" y1="15" x2="12.01" y2="15"/><line x1="16" y1="15" x2="16.01" y2="15"/><line x1="8" y1="19" x2="8.01" y2="19"/><line x1="12" y1="19" x2="16" y2="19"/></svg>',
+        search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>',
+        chevron: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>',
+        check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
+        shuffle: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>',
+        flip: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>',
+        warn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>'
+      };
+
+      const NAV_ITEMS = [
+        { id: "dashboard", label: "Übersicht", shortLabel: "Start", icon: ICONS.dashboard },
+        { id: "study", label: "Lernen", shortLabel: "Lernen", icon: ICONS.study },
+        { id: "cards", label: "Karteikarten", shortLabel: "Karten", icon: ICONS.cards },
+        { id: "quiz", label: "Quiz & Klausur", shortLabel: "Quiz", icon: ICONS.quiz },
+        { id: "calc", label: "Fachrechnen", shortLabel: "Rechnen", icon: ICONS.calc },
+        { id: "search", label: "Suche & Glossar", shortLabel: "Suche", icon: ICONS.search }
+      ];
+
+      // Progress State (persisted in localStorage)
+      function defaultProgress() {
+        return {
+          topicsRead: {},
+          flashcards: {}, // id -> "known" | "review"
+          quizAnswers: {}, // id -> { correct: boolean }
+          examHistory: [], // { date, pct, grade, passed }
+          calcSolved: 0,
+          calcCorrect: 0,
+          calcStreak: 0
+        };
+      }
+
+      function loadProgress() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return defaultProgress();
+          return Object.assign(defaultProgress(), JSON.parse(raw));
+        } catch {
+          return defaultProgress();
+        }
+      }
+
+      let progress = loadProgress();
+      function saveProgress() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+        } catch { /* ignore storage quota */ }
+        updateReadinessIndicators();
+      }
+
+      // Transient UI State
+      const state = {
+        view: "dashboard",
+        studyTopic: "fisch",
+        studySubTab: "summary", // "summary" | "raw"
+        openRawDocs: {},
+
+        cardTopic: "all",
+        cardFilter: "all", // "all" | "review" | "known"
+        cardDeck: [],
+        cardIndex: 0,
+        cardFlipped: false,
+        cardShowHint: false,
+
+        quizMode: "topic", // "topic" | "exam"
+        quizTopic: "all",
+        examDurationMin: 30,
+        quizActive: null, // { mode, questions, index, answers, submitted, timerSec, timerId, finished }
+
+        calcType: "all",
+        calcProblem: null,
+        calcFeedback: null,
+        calcShowFormulas: false,
+
+        searchQuery: "",
+        glossaryTopic: "all"
+      };
+
+      // Utilities
+      function esc(str) {
+        return String(str ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function fmtNum(val, decimals = 2) {
+        return Number(val).toLocaleString("de-DE", {
+          minimumFractionDigits: decimals,
+          maximumFractionDigits: decimals
+        });
+      }
+
+      function parseGermanNumber(str) {
+        const cleaned = String(str || "").trim().replace(/\s+/g, "").replace(",", ".");
+        if (!cleaned || isNaN(Number(cleaned))) return null;
+        return Number(cleaned);
+      }
+
+      function shuffle(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+
+      function getTopicLabel(topicId) {
+        const t = LEARNING.topics.find(x => x.id === topicId);
+        return t ? t.title : topicId;
+      }
+
+      function getTopicMastery(topicId) {
+        const cards = LEARNING.flashcards.filter(c => c.topic === topicId);
+        const cardsKnown = cards.filter(c => progress.flashcards[c.id] === "known").length;
+        const cardRatio = cards.length ? cardsKnown / cards.length : 0;
+
+        const qs = LEARNING.quizQuestions.filter(q => q.topic === topicId);
+        const qCorrect = qs.filter(q => progress.quizAnswers[q.id]?.correct).length;
+        const qRatio = qs.length ? qCorrect / qs.length : 0;
+
+        const readRatio = progress.topicsRead[topicId] ? 1 : 0;
+        const pct = Math.round((readRatio * 0.25 + cardRatio * 0.35 + qRatio * 0.4) * 100);
+        return { pct, cardsKnown, cardsTotal: cards.length, qCorrect, qTotal: qs.length, read: !!progress.topicsRead[topicId] };
+      }
+
+      function getOverallReadiness() {
+        if (!LEARNING.topics.length) return 0;
+        const sum = LEARNING.topics.reduce((acc, t) => acc + getTopicMastery(t.id).pct, 0);
+        return Math.round(sum / LEARNING.topics.length);
+      }
+
+      function updateReadinessIndicators() {
+        const pct = getOverallReadiness();
+        const sidePct = document.getElementById("sidebar-readiness-pct");
+        const sideBar = document.getElementById("sidebar-readiness-bar");
+        const mobPct = document.getElementById("mobile-readiness-pct");
+        if (sidePct) sidePct.textContent = pct + " %";
+        if (sideBar) sideBar.style.width = pct + "%";
+        if (mobPct) mobPct.textContent = pct + " %";
+      }
+
+      // Skeleton Image Helper
+      function skeletonImageHtml(src, alt, extraClass = "") {
+        return `
+          <div class="img-skeleton ${extraClass}">
+            <img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" decoding="async">
+            <div class="img-fallback" aria-hidden="true">
+              <span>Bild nicht verfügbar</span>
+            </div>
+          </div>
+        `;
+      }
+
+      function initSkeletonImages(root = document) {
+        root.querySelectorAll(".img-skeleton").forEach(wrap => {
+          const img = wrap.querySelector("img");
+          if (!img) return;
+          const markLoaded = () => wrap.classList.add("is-loaded");
+          const markError = () => wrap.classList.add("is-error");
+          if (img.complete) {
+            if (img.naturalWidth > 0) markLoaded();
+            else markError();
+          } else {
+            img.addEventListener("load", markLoaded, { once: true });
+            img.addEventListener("error", markError, { once: true });
+          }
+        });
+      }
+
+      // Custom Accessible Dropdown Component
+      let activeDropdown = null;
+      function closeAllDropdowns() {
+        if (!activeDropdown) return;
+        activeDropdown.classList.remove("is-open");
+        const btn = activeDropdown.querySelector(".c-dropdown-trigger");
+        if (btn) btn.setAttribute("aria-expanded", "false");
+        activeDropdown = null;
+      }
+
+      document.addEventListener("click", (e) => {
+        if (activeDropdown && !activeDropdown.contains(e.target)) {
+          closeAllDropdowns();
+        }
+      });
+
+      function renderDropdownHtml(id, options, selectedValue, ariaLabel) {
+        const current = options.find(o => String(o.value) === String(selectedValue)) || options[0];
+        return `
+          <div class="c-dropdown" data-dropdown-id="${esc(id)}">
+            <button type="button" class="c-dropdown-trigger" aria-haspopup="listbox" aria-expanded="false" aria-label="${esc(ariaLabel)}">
+              <span>${esc(current ? current.label : "")}</span>
+              ${ICONS.chevron}
+            </button>
+            <div class="c-dropdown-menu" role="listbox" tabindex="-1">
+              ${options.map(opt => `
+                <div class="c-dropdown-option" role="option" data-value="${esc(opt.value)}" aria-selected="${String(opt.value) === String(selectedValue) ? "true" : "false"}">
+                  <span>${esc(opt.label)}</span>
+                  ${String(opt.value) === String(selectedValue) ? ICONS.check : ""}
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `;
+      }
+
+      function bindDropdown(root, id, onChange) {
+        const el = root.querySelector(`[data-dropdown-id="${id}"]`);
+        if (!el) return;
+        const trigger = el.querySelector(".c-dropdown-trigger");
+        const menu = el.querySelector(".c-dropdown-menu");
+        const opts = Array.from(el.querySelectorAll(".c-dropdown-option"));
+        let focusIdx = opts.findIndex(o => o.getAttribute("aria-selected") === "true");
+        if (focusIdx < 0) focusIdx = 0;
+
+        function setFocused(idx) {
+          opts.forEach(o => o.classList.remove("is-focused"));
+          focusIdx = (idx + opts.length) % opts.length;
+          opts[focusIdx].classList.add("is-focused");
+          opts[focusIdx].scrollIntoView({ block: "nearest" });
+        }
+
+        function open() {
+          if (activeDropdown && activeDropdown !== el) closeAllDropdowns();
+          el.classList.add("is-open");
+          trigger.setAttribute("aria-expanded", "true");
+          activeDropdown = el;
+          setFocused(focusIdx);
+        }
+
+        function close(returnFocus = false) {
+          el.classList.remove("is-open");
+          trigger.setAttribute("aria-expanded", "false");
+          if (activeDropdown === el) activeDropdown = null;
+          if (returnFocus) trigger.focus();
+        }
+
+        function selectOption(opt) {
+          const val = opt.getAttribute("data-value");
+          close(true);
+          onChange(val);
+        }
+
+        trigger.addEventListener("click", (e) => {
+          e.stopPropagation();
+          if (el.classList.contains("is-open")) close();
+          else open();
+        });
+
+        trigger.addEventListener("keydown", (e) => {
+          if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+            e.preventDefault();
+            if (!el.classList.contains("is-open")) open();
+            else setFocused(focusIdx + (e.key === "ArrowDown" ? 1 : -1));
+          } else if (e.key === "Enter" || e.key === " ") {
+            if (el.classList.contains("is-open")) {
+              e.preventDefault();
+              selectOption(opts[focusIdx]);
+            }
+          } else if (e.key === "Escape" && el.classList.contains("is-open")) {
+            e.preventDefault();
+            close(true);
+          }
+        });
+
+        opts.forEach((opt, idx) => {
+          opt.addEventListener("click", (e) => {
+            e.stopPropagation();
+            selectOption(opt);
+          });
+          opt.addEventListener("mouseenter", () => setFocused(idx));
+        });
+      }
+
+      // Custom Accessible Modal
+      const modalBackdrop = document.getElementById("modal-backdrop");
+      const modalDialog = document.getElementById("modal-dialog");
+      const modalTitleEl = document.getElementById("modal-title");
+      const modalBodyEl = document.getElementById("modal-body");
+      const modalFootEl = document.getElementById("modal-foot");
+      const modalCloseBtn = document.getElementById("modal-close-btn");
+      let modalReturnFocus = null;
+
+      function openModal({ title, bodyHtml, buttons = [], wide = false }) {
+        modalReturnFocus = document.activeElement;
+        modalDialog.classList.toggle("modal-wide", wide);
+        modalTitleEl.textContent = title;
+        modalBodyEl.innerHTML = bodyHtml;
+        modalFootEl.innerHTML = "";
+        buttons.forEach(b => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "btn " + (b.variant || "");
+          btn.textContent = b.label;
+          btn.addEventListener("click", () => {
+            if (b.onClick) b.onClick();
+            if (b.close !== false) closeModal();
+          });
+          modalFootEl.appendChild(btn);
+        });
+        modalBackdrop.classList.add("is-open");
+        modalBackdrop.setAttribute("aria-hidden", "false");
+        setTimeout(() => modalCloseBtn.focus(), 30);
+      }
+
+      function closeModal() {
+        modalBackdrop.classList.remove("is-open");
+        modalBackdrop.setAttribute("aria-hidden", "true");
+        if (modalReturnFocus && typeof modalReturnFocus.focus === "function") {
+          modalReturnFocus.focus();
+        }
+      }
+
+      modalCloseBtn.addEventListener("click", closeModal);
+      modalBackdrop.addEventListener("click", (e) => {
+        if (e.target === modalBackdrop) closeModal();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          if (modalBackdrop.classList.contains("is-open")) closeModal();
+          else closeAllDropdowns();
+        }
+      });
+
+      function confirmResetProgress() {
+        openModal({
+          title: "Lernfortschritt zurücksetzen?",
+          bodyHtml: "<p>Möchtest du deinen gesamten lokal gespeicherten Fortschritt (gelesene Lernzettel, Karteikarten-Status, Quiz-Ergebnisse und Fachrechnen-Statistik) wirklich löschen?</p>",
+          buttons: [
+            { label: "Abbrechen", variant: "btn-ghost" },
+            {
+              label: "Ja, zurücksetzen",
+              variant: "btn-danger",
+              onClick: () => {
+                progress = defaultProgress();
+                saveProgress();
+                renderCurrentView();
+              }
+            }
+          ]
+        });
+      }
+
+      document.getElementById("btn-reset-sidebar").addEventListener("click", confirmResetProgress);
+      document.getElementById("btn-reset-mobile").addEventListener("click", confirmResetProgress);
+
+      // Navigation Rendering
+      function renderNav() {
+        const desktopNav = document.getElementById("desktop-nav");
+        const mobileNav = document.getElementById("mobile-nav");
+
+        desktopNav.innerHTML = NAV_ITEMS.map(item => `
+          <button type="button" class="nav-btn" data-nav="${item.id}" ${state.view === item.id ? 'aria-current="page"' : ""}>
+            ${item.icon}
+            <span>${item.label}</span>
+          </button>
+        `).join("");
+
+        mobileNav.innerHTML = NAV_ITEMS.map(item => `
+          <button type="button" class="bottom-tab" data-nav="${item.id}" ${state.view === item.id ? 'aria-current="page"' : ""}>
+            ${item.icon}
+            <span>${item.shortLabel}</span>
+          </button>
+        `).join("");
+
+        document.querySelectorAll("[data-nav]").forEach(btn => {
+          btn.addEventListener("click", () => navigateTo(btn.getAttribute("data-nav")));
+        });
+      }
+
+      function stopExamTimer() {
+        if (state.quizActive && state.quizActive.timerId) {
+          clearInterval(state.quizActive.timerId);
+          state.quizActive.timerId = null;
+        }
+      }
+
+      function navigateTo(viewId, opts = {}) {
+        if (state.view === "quiz" && viewId !== "quiz" && state.quizActive && !state.quizActive.finished && state.quizActive.mode === "exam") {
+          openModal({
+            title: "Klausur-Simulation verlassen?",
+            bodyHtml: "<p>Deine laufende Klausur-Simulation wird abgebrochen, wenn du den Bereich wechselst.</p>",
+            buttons: [
+              { label: "Weiter schreiben", variant: "btn-primary" },
+              {
+                label: "Abbrechen & wechseln",
+                variant: "btn-danger",
+                onClick: () => {
+                  stopExamTimer();
+                  state.quizActive = null;
+                  performNavigate(viewId, opts);
+                }
+              }
+            ]
+          });
+          return;
+        }
+        performNavigate(viewId, opts);
+      }
+
+      function performNavigate(viewId, opts = {}) {
+        state.view = viewId;
+        if (opts.studyTopic) {
+          state.studyTopic = opts.studyTopic;
+          state.studySubTab = opts.studySubTab || "summary";
+        }
+        if (opts.cardTopic) {
+          state.cardTopic = opts.cardTopic;
+          rebuildCardDeck();
+        }
+        if (opts.quizTopic) {
+          state.quizMode = "topic";
+          state.quizTopic = opts.quizTopic;
+          state.quizActive = null;
+        }
+        closeAllDropdowns();
+        renderNav();
+        renderCurrentView();
+        window.scrollTo({ top: 0, behavior: "instant" });
+      }
+
+      // ============================================================
+      // VIEW 1: DASHBOARD (ÜBERSICHT)
+      // ============================================================
+      function renderDashboard(main) {
+        const readCount = LEARNING.topics.filter(t => progress.topicsRead[t.id]).length;
+        const cardsKnown = LEARNING.flashcards.filter(c => progress.flashcards[c.id] === "known").length;
+        const qAttempted = Object.keys(progress.quizAnswers).length;
+        const qCorrect = Object.values(progress.quizAnswers).filter(a => a.correct).length;
+        const qPct = qAttempted ? Math.round((qCorrect / qAttempted) * 100) : 0;
+
+        // Weakest topic recommendation
+        const rankedTopics = LEARNING.topics
+          .map(t => ({ topic: t, m: getTopicMastery(t.id) }))
+          .sort((a, b) => a.m.pct - b.m.pct);
+        const nextRec = rankedTopics[0];
+
+        main.innerHTML = `
+          <div class="view-header">
+            <div>
+              <div class="view-kicker">BS03 Hamburg · Ausbildung Köchin / Koch</div>
+              <h1 class="view-title">Bereit für die Lernfeld-Klausur?</h1>
+              <p class="view-subtitle">Alle 16 Arbeitsblätter aus dem Unterricht kompakt aufbereitet — mit Lernzetteln, Karteikarten, Klausur-Simulation und Fachrechnen-Trainer.</p>
+            </div>
+            <button type="button" class="btn btn-primary" id="dash-start-exam">
+              ${ICONS.quiz}
+              <span>Klausur-Simulation starten</span>
+            </button>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-label">Lernzettel gelesen</div>
+              <div class="kpi-value">${readCount} / ${LEARNING.topics.length}</div>
+              <div class="kpi-sub">${RESOURCES.stats?.totalDocuments || 16} Original-Arbeitsblätter</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Karteikarten sicher</div>
+              <div class="kpi-value">${cardsKnown} / ${LEARNING.flashcards.length}</div>
+              <div class="kpi-sub">Mit Wiederholungs-Stapel</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Quiz-Trefferquote</div>
+              <div class="kpi-value">${qPct} %</div>
+              <div class="kpi-sub">${qCorrect} von ${qAttempted} beantwortet</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Fachrechnen gelöst</div>
+              <div class="kpi-value">${progress.calcCorrect}</div>
+              <div class="kpi-sub">Aktuelle Serie: ${progress.calcStreak}</div>
+            </div>
+          </div>
+
+          ${nextRec ? `
+            <div class="recommend-banner">
+              <div>
+                <div style="font-size:0.78rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--accent-hover); font-weight:600; margin-bottom:3px;">Empfohlener nächster Schritt</div>
+                <div style="font-size:1.02rem; font-weight:600;">Schwerpunkt setzen bei „${esc(nextRec.topic.title)}“ (${nextRec.m.pct} % Beherrschung)</div>
+                <div style="font-size:0.86rem; color:var(--text-muted); margin-top:2px;">${nextRec.m.read ? "Trainiere jetzt die Karteikarten oder mach ein kurzes Themen-Quiz." : "Starte mit dem kompakten Lernzettel und den wichtigsten Prüfungszahlen."}</div>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" id="dash-rec-go">
+                <span>Jetzt starten</span>
+              </button>
+            </div>
+          ` : ""}
+
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:14px;">
+            <h2 style="font-size:1.3rem;">Deine 4 Prüfungsgebiete</h2>
+            <span class="badge">${getOverallReadiness()} % Gesamtfortschritt</span>
+          </div>
+
+          <div class="topic-grid">
+            ${LEARNING.topics.map(t => {
+              const m = getTopicMastery(t.id);
+              const docCount = (RESOURCES.documents || []).filter(d => d.topic === t.id).length;
+              return `
+                <article class="topic-card">
+                  ${skeletonImageHtml(t.image, t.imageAlt)}
+                  <div class="topic-card-body">
+                    <div class="topic-card-head">
+                      <h3 style="font-family:var(--font-serif); font-size:1.22rem;">${esc(t.title)}</h3>
+                      <span class="badge ${m.pct >= 75 ? "badge-herb" : "badge-accent"}">${m.pct} %</span>
+                    </div>
+                    <p style="font-size:0.88rem; color:var(--text-muted);">${esc(t.subtitle)}</p>
+                    <div class="progress-bar">
+                      <div class="progress-fill" style="width:${m.pct}%"></div>
+                    </div>
+                    <div style="display:flex; flex-wrap:wrap; gap:8px; font-size:0.78rem; color:var(--text-dim);">
+                      <span>${docCount} Arbeitsblätter</span>
+                      <span>·</span>
+                      <span>${m.cardsKnown}/${m.cardsTotal} Karten</span>
+                      <span>·</span>
+                      <span>${m.qCorrect}/${m.qTotal} Quiz</span>
+                    </div>
+                    <div class="topic-card-actions">
+                      <button type="button" class="btn btn-primary btn-sm" data-open-study="${t.id}">Lernzettel</button>
+                      <button type="button" class="btn btn-sm" data-open-cards="${t.id}">Karteikarten</button>
+                      <button type="button" class="btn btn-sm" data-open-quiz="${t.id}">Quiz</button>
+                    </div>
+                  </div>
+                </article>
+              `;
+            }).join("")}
+          </div>
+        `;
+
+        initSkeletonImages(main);
+
+        main.querySelector("#dash-start-exam").addEventListener("click", () => {
+          state.quizMode = "exam";
+          state.quizActive = null;
+          navigateTo("quiz");
+        });
+
+        const recBtn = main.querySelector("#dash-rec-go");
+        if (recBtn && nextRec) {
+          recBtn.addEventListener("click", () => {
+            if (!nextRec.m.read) navigateTo("study", { studyTopic: nextRec.topic.id });
+            else navigateTo("cards", { cardTopic: nextRec.topic.id });
+          });
+        }
+
+        main.querySelectorAll("[data-open-study]").forEach(b => b.addEventListener("click", () => navigateTo("study", { studyTopic: b.getAttribute("data-open-study") })));
+        main.querySelectorAll("[data-open-cards]").forEach(b => b.addEventListener("click", () => navigateTo("cards", { cardTopic: b.getAttribute("data-open-cards") })));
+        main.querySelectorAll("[data-open-quiz]").forEach(b => b.addEventListener("click", () => navigateTo("quiz", { quizTopic: b.getAttribute("data-open-quiz") })));
+      }
+
+      // ============================================================
+      // VIEW 2: LERNEN (LERNZETTEL + ORIGINAL-ARBEITSBLÄTTER)
+      // ============================================================
+      function renderRawBlocksHtml(blocks) {
+        return (blocks || []).map(b => {
+          if (b.type === "heading") return `<h4>${esc(b.text)}</h4>`;
+          if (b.type === "paragraph") return `<p>${esc(b.text)}</p>`;
+          if (b.type === "list") {
+            const tag = b.ordered ? "ol" : "ul";
+            return `<${tag} class="study-bullets">${(b.items || []).map(it => `<li>${esc(it)}</li>`).join("")}</${tag}>`;
+          }
+          if (b.type === "table") {
+            return `
+              <div class="table-wrap">
+                <table class="data-table">
+                  ${b.headers && b.headers.length ? `<thead><tr>${b.headers.map(h => `<th>${esc(h)}</th>`).join("")}</tr></thead>` : ""}
+                  <tbody>
+                    ${(b.rows || []).map(row => `<tr>${row.map(cell => `<td>${esc(cell).replace(/\n/g, "<br>")}</td>`).join("")}</tr>`).join("")}
+                  </tbody>
+                </table>
+              </div>
+            `;
+          }
+          return "";
+        }).join("");
+      }
+
+      function renderStudy(main) {
+        const topic = LEARNING.topics.find(t => t.id === state.studyTopic) || LEARNING.topics[0];
+        const rawDocs = (RESOURCES.documents || []).filter(d => d.topic === topic.id);
+        const isRead = !!progress.topicsRead[topic.id];
+
+        main.innerHTML = `
+          <div class="view-header">
+            <div>
+              <div class="view-kicker">Lernübersichten</div>
+              <h1 class="view-title">Lernzettel & Original-Arbeitsblätter</h1>
+              <p class="view-subtitle">Wähle ein Prüfungsgebiet für die kompakte Zusammenfassung oder lies direkt in den Original-Texten der BS03-Arbeitsblätter nach.</p>
+            </div>
+          </div>
+
+          <div class="tab-row" role="tablist" aria-label="Themenauswahl">
+            ${LEARNING.topics.map(t => `
+              <button type="button" class="pill-btn ${t.id === topic.id ? "is-active" : ""}" data-study-topic="${t.id}">
+                <span>${esc(t.title)}</span>
+                ${progress.topicsRead[t.id] ? '<span style="color:var(--herb);">✓</span>' : ""}
+              </button>
+            `).join("")}
+          </div>
+
+          <div class="toolbar">
+            <div class="toolbar-group">
+              <button type="button" class="btn btn-sm ${state.studySubTab === "summary" ? "btn-primary" : ""}" id="tab-summary">Lernzettel (kuratiert)</button>
+              <button type="button" class="btn btn-sm ${state.studySubTab === "raw" ? "btn-primary" : ""}" id="tab-raw">Original-Arbeitsblätter (${rawDocs.length})</button>
+            </div>
+            <button type="button" class="btn btn-sm ${isRead ? "btn-herb" : ""}" id="btn-toggle-read">
+              ${ICONS.check}
+              <span>${isRead ? "Als gelernt markiert" : "Als gelernt markieren"}</span>
+            </button>
+          </div>
+
+          ${state.studySubTab === "summary" ? `
+            <div class="card study-hero">
+              ${skeletonImageHtml(topic.image, topic.imageAlt)}
+              <div>
+                <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+                  <span class="badge badge-accent">ca. ${topic.estimatedMinutes} Min. Lernzeit</span>
+                  <span class="badge">${rawDocs.length} Arbeitsblätter</span>
+                </div>
+                <h2 style="font-size:1.55rem; margin-bottom:8px;">${esc(topic.title)}</h2>
+                <p style="color:var(--text-muted); font-size:0.94rem;">${esc(topic.summary.intro)}</p>
+              </div>
+            </div>
+
+            <div style="margin-bottom:10px; font-size:0.8rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--text-muted); font-weight:600;">Wichtige Prüfungszahlen & Fakten</div>
+            <div class="key-numbers">
+              ${topic.keyNumbers.map(kn => `
+                <div class="key-num-item">
+                  <div class="key-num-val">${esc(kn.value)}</div>
+                  <div class="key-num-lbl">${esc(kn.label)}</div>
+                </div>
+              `).join("")}
+            </div>
+
+            ${topic.summary.sections.map(sec => `
+              <section class="study-section">
+                <h3>${esc(sec.heading)}</h3>
+                <ul class="study-bullets">
+                  ${sec.bullets.map(b => `<li>${esc(b)}</li>`).join("")}
+                </ul>
+                ${sec.table ? `
+                  <div class="table-wrap">
+                    <table class="data-table">
+                      <thead><tr>${sec.table.headers.map(h => `<th>${esc(h)}</th>`).join("")}</tr></thead>
+                      <tbody>
+                        ${sec.table.rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}
+                      </tbody>
+                    </table>
+                  </div>
+                ` : ""}
+              </section>
+            `).join("")}
+
+            <section class="study-section" style="border-color:rgba(212,160,74,0.35);">
+              <h3 style="display:flex; align-items:center; gap:8px; color:var(--warn);">
+                ${ICONS.warn}
+                <span>Typische Prüfungsfallen</span>
+              </h3>
+              <div class="traps-grid">
+                ${topic.summary.examTraps.map(tr => `
+                  <div class="trap-card">
+                    <h4>${esc(tr.title)}</h4>
+                    <p>${esc(tr.explanation)}</p>
+                  </div>
+                `).join("")}
+              </div>
+            </section>
+
+            <div class="card-subtle" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
+              <span style="color:var(--text-muted); font-size:0.92rem;">Stoff sitzt? Teste dein Wissen direkt zu „${esc(topic.title)}“!</span>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-sm" id="study-to-cards">Karteikarten üben</button>
+                <button type="button" class="btn btn-primary btn-sm" id="study-to-quiz">Themen-Quiz starten</button>
+              </div>
+            </div>
+          ` : `
+            <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:14px;">
+              Vollständige extrahierte Inhalte aus den BS03-Unterrichtsmaterialien (${rawDocs.length} Dokumente). Klicke auf ein Arbeitsblatt zum Aufklappen.
+            </p>
+            ${rawDocs.map(doc => {
+              const isOpen = !!state.openRawDocs[doc.id];
+              return `
+                <article class="raw-doc-card">
+                  <button type="button" class="raw-doc-toggle" data-raw-toggle="${esc(doc.id)}" aria-expanded="${isOpen ? "true" : "false"}">
+                    <div>
+                      <div>${esc(doc.title)}</div>
+                      <div style="font-size:0.78rem; color:var(--text-dim); font-weight:400; margin-top:2px;">${doc.wordCount} Wörter · ${esc(doc.fileType.toUpperCase())}</div>
+                    </div>
+                    <span style="transform:${isOpen ? "rotate(180deg)" : "none"}; transition:transform 160ms ease; color:var(--text-muted);">${ICONS.chevron}</span>
+                  </button>
+                  ${isOpen ? `<div class="raw-doc-content">${renderRawBlocksHtml(doc.blocks)}</div>` : ""}
+                </article>
+              `;
+            }).join("")}
+          `}
+        `;
+
+        initSkeletonImages(main);
+
+        main.querySelectorAll("[data-study-topic]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            state.studyTopic = btn.getAttribute("data-study-topic");
+            renderCurrentView();
+          });
+        });
+
+        main.querySelector("#tab-summary").addEventListener("click", () => {
+          state.studySubTab = "summary";
+          renderCurrentView();
+        });
+
+        main.querySelector("#tab-raw").addEventListener("click", () => {
+          state.studySubTab = "raw";
+          renderCurrentView();
+        });
+
+        main.querySelector("#btn-toggle-read").addEventListener("click", () => {
+          progress.topicsRead[topic.id] = !progress.topicsRead[topic.id];
+          saveProgress();
+          renderCurrentView();
+        });
+
+        const toCards = main.querySelector("#study-to-cards");
+        if (toCards) toCards.addEventListener("click", () => navigateTo("cards", { cardTopic: topic.id }));
+        const toQuiz = main.querySelector("#study-to-quiz");
+        if (toQuiz) toQuiz.addEventListener("click", () => navigateTo("quiz", { quizTopic: topic.id }));
+
+        main.querySelectorAll("[data-raw-toggle]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const id = btn.getAttribute("data-raw-toggle");
+            state.openRawDocs[id] = !state.openRawDocs[id];
+            renderCurrentView();
+          });
+        });
+      }
+
+      // ============================================================
+      // VIEW 3: KARTEIKARTEN (FLASHCARDS)
+      // ============================================================
+      function rebuildCardDeck(doShuffle = false) {
+        let list = LEARNING.flashcards.filter(c => state.cardTopic === "all" || c.topic === state.cardTopic);
+        if (state.cardFilter === "review") {
+          list = list.filter(c => progress.flashcards[c.id] !== "known");
+        } else if (state.cardFilter === "known") {
+          list = list.filter(c => progress.flashcards[c.id] === "known");
+        }
+        state.cardDeck = doShuffle ? shuffle(list) : list;
+        state.cardIndex = 0;
+        state.cardFlipped = false;
+        state.cardShowHint = false;
+      }
+
+      function renderCards(main) {
+        if (!state.cardDeck.length && state.cardIndex === 0) {
+          rebuildCardDeck(false);
+        }
+
+        const topicOptions = [
+          { value: "all", label: `Alle Themen (${LEARNING.flashcards.length})` },
+          ...LEARNING.topics.map(t => ({
+            value: t.id,
+            label: `${t.title} (${LEARNING.flashcards.filter(c => c.topic === t.id).length})`
+          }))
+        ];
+
+        const filterOptions = [
+          { value: "all", label: "Alle Karten" },
+          { value: "review", label: "Noch unsicher / offen" },
+          { value: "known", label: "Bereits sicher" }
+        ];
+
+        const totalInDeck = state.cardDeck.length;
+        const card = state.cardDeck[state.cardIndex];
+        const knownAll = LEARNING.flashcards.filter(c => progress.flashcards[c.id] === "known").length;
+
+        main.innerHTML = `
+          <div class="view-header">
+            <div>
+              <div class="view-kicker">Aktives Abrufen</div>
+              <h1 class="view-title">Karteikarten</h1>
+              <p class="view-subtitle">Klicke auf die Karte (oder drücke Leertaste), um die Antwort aufzudecken. Unsichere Karten landen automatisch wieder im Stapel.</p>
+            </div>
+            <span class="badge badge-herb">${knownAll} / ${LEARNING.flashcards.length} sicher</span>
+          </div>
+
+          <div class="toolbar">
+            <div class="toolbar-group">
+              ${renderDropdownHtml("card-topic", topicOptions, state.cardTopic, "Thema für Karteikarten wählen")}
+              ${renderDropdownHtml("card-filter", filterOptions, state.cardFilter, "Kartenstatus filtern")}
+            </div>
+            <button type="button" class="btn btn-sm" id="btn-shuffle-cards">
+              ${ICONS.shuffle}
+              <span>Mischen</span>
+            </button>
+          </div>
+
+          <div class="flashcard-stage">
+            ${!totalInDeck ? `
+              <div class="card" style="text-align:center; padding:40px 24px;">
+                <h3 style="margin-bottom:8px;">Keine Karten in diesem Filter</h3>
+                <p style="color:var(--text-muted); margin-bottom:18px;">Stark! Alle Karten in diesem Bereich sind bereits als „Sicher“ markiert oder es gibt keine Treffer.</p>
+                <button type="button" class="btn btn-primary" id="btn-show-all-cards">Alle Karten anzeigen</button>
+              </div>
+            ` : state.cardIndex >= totalInDeck ? `
+              <div class="card" style="text-align:center; padding:40px 24px;">
+                <span class="badge badge-herb" style="margin-bottom:12px;">Runde abgeschlossen</span>
+                <h2 style="margin-bottom:8px;">Alle ${totalInDeck} Karten durchgegangen!</h2>
+                <p style="color:var(--text-muted); margin-bottom:20px;">Du kannst jetzt gezielt die noch unsicheren Karten wiederholen oder den Stapel neu mischen.</p>
+                <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+                  <button type="button" class="btn btn-primary" id="btn-review-unsure">Unsichere wiederholen</button>
+                  <button type="button" class="btn" id="btn-restart-deck">Stapel neu starten</button>
+                </div>
+              </div>
+            ` : `
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; font-size:0.84rem; color:var(--text-muted);">
+                <span>Karte <strong style="color:var(--text);">${state.cardIndex + 1}</strong> von ${totalInDeck}</span>
+                <span>${progress.flashcards[card.id] === "known" ? '<span class="badge badge-herb">Sicher</span>' : progress.flashcards[card.id] === "review" ? '<span class="badge badge-accent">Nochmal üben</span>' : '<span class="badge">Neu</span>'}</span>
+              </div>
+
+              <div class="progress-bar" style="margin-bottom:16px;">
+                <div class="progress-fill" style="width:${Math.round(((state.cardIndex + 1) / totalInDeck) * 100)}%"></div>
+              </div>
+
+              <div class="flashcard-card ${state.cardFlipped ? "is-flipped" : ""}" id="flashcard-surface" role="button" tabindex="0" aria-label="Karteikarte umdrehen">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                  <span class="badge badge-accent">${esc(getTopicLabel(card.topic))}</span>
+                  <span style="font-size:0.78rem; color:var(--text-dim); display:inline-flex; align-items:center; gap:5px;">
+                    ${ICONS.flip}
+                    <span>${state.cardFlipped ? "Antwort" : "Frage"}</span>
+                  </span>
+                </div>
+
+                <div class="flashcard-body">
+                  ${esc(state.cardFlipped ? card.back : card.front)}
+                </div>
+
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:0.82rem; color:var(--text-dim);">
+                  <span>${state.cardFlipped ? "Bewerte dich ehrlich unten:" : "Zum Aufdecken klicken oder Leertaste drücken"}</span>
+                  ${!state.cardFlipped && card.hint ? `
+                    <button type="button" class="btn btn-ghost btn-sm" id="btn-card-hint" style="min-height:32px;">
+                      ${state.cardShowHint ? esc("Tipp: " + card.hint) : "Tipp anzeigen"}
+                    </button>
+                  ` : ""}
+                </div>
+              </div>
+
+              <div class="flashcard-controls">
+                ${!state.cardFlipped ? `
+                  <button type="button" class="btn btn-primary" id="btn-flip-card">Antwort zeigen</button>
+                ` : `
+                  <button type="button" class="btn btn-danger" id="btn-rate-review">Nochmal üben</button>
+                  <button type="button" class="btn btn-herb" id="btn-rate-known">${ICONS.check}<span>Sicher</span></button>
+                `}
+              </div>
+            `}
+          </div>
+        `;
+
+        bindDropdown(main, "card-topic", (val) => {
+          state.cardTopic = val;
+          rebuildCardDeck(false);
+          renderCurrentView();
+        });
+
+        bindDropdown(main, "card-filter", (val) => {
+          state.cardFilter = val;
+          rebuildCardDeck(false);
+          renderCurrentView();
+        });
+
+        main.querySelector("#btn-shuffle-cards").addEventListener("click", () => {
+          rebuildCardDeck(true);
+          renderCurrentView();
+        });
+
+        const showAll = main.querySelector("#btn-show-all-cards");
+        if (showAll) showAll.addEventListener("click", () => {
+          state.cardFilter = "all";
+          rebuildCardDeck(false);
+          renderCurrentView();
+        });
+
+        const revUnsure = main.querySelector("#btn-review-unsure");
+        if (revUnsure) revUnsure.addEventListener("click", () => {
+          state.cardFilter = "review";
+          rebuildCardDeck(true);
+          renderCurrentView();
+        });
+
+        const restartDeck = main.querySelector("#btn-restart-deck");
+        if (restartDeck) restartDeck.addEventListener("click", () => {
+          rebuildCardDeck(false);
+          renderCurrentView();
+        });
+
+        const surface = main.querySelector("#flashcard-surface");
+        if (surface) {
+          const flip = () => {
+            state.cardFlipped = !state.cardFlipped;
+            renderCurrentView();
+          };
+          surface.addEventListener("click", (e) => {
+            if (e.target.closest("#btn-card-hint")) return;
+            flip();
+          });
+          surface.addEventListener("keydown", (e) => {
+            if (e.key === " " || e.key === "Enter") {
+              e.preventDefault();
+              flip();
+            }
+          });
+        }
+
+        const hintBtn = main.querySelector("#btn-card-hint");
+        if (hintBtn) {
+          hintBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            state.cardShowHint = true;
+            renderCurrentView();
+          });
+        }
+
+        const flipBtn = main.querySelector("#btn-flip-card");
+        if (flipBtn) flipBtn.addEventListener("click", () => {
+          state.cardFlipped = true;
+          renderCurrentView();
+        });
+
+        const rateReview = main.querySelector("#btn-rate-review");
+        if (rateReview && card) rateReview.addEventListener("click", () => {
+          progress.flashcards[card.id] = "review";
+          saveProgress();
+          // Re-queue card at end of current session if more than 1 card left
+          state.cardDeck.push(card);
+          state.cardIndex++;
+          state.cardFlipped = false;
+          state.cardShowHint = false;
+          renderCurrentView();
+        });
+
+        const rateKnown = main.querySelector("#btn-rate-known");
+        if (rateKnown && card) rateKnown.addEventListener("click", () => {
+          progress.flashcards[card.id] = "known";
+          saveProgress();
+          state.cardIndex++;
+          state.cardFlipped = false;
+          state.cardShowHint = false;
+          renderCurrentView();
+        });
+      }
+
+      // ============================================================
+      // VIEW 4: QUIZ & KLAUSUR-SIMULATION
+      // ============================================================
+      function ihkGrade(pct) {
+        if (pct >= 92) return { grade: "1", label: "Sehr gut", passed: true };
+        if (pct >= 81) return { grade: "2", label: "Gut", passed: true };
+        if (pct >= 67) return { grade: "3", label: "Befriedigend", passed: true };
+        if (pct >= 50) return { grade: "4", label: "Ausreichend", passed: true };
+        if (pct >= 30) return { grade: "5", label: "Mangelhaft", passed: false };
+        return { grade: "6", label: "Ungenügend", passed: false };
+      }
+
+      function evaluateQuestion(q, userAnswer) {
+        if (userAnswer === undefined || userAnswer === null) return false;
+        if (q.type === "single") return Number(userAnswer) === q.correctIndex;
+        if (q.type === "multi") {
+          if (!Array.isArray(userAnswer)) return false;
+          const a = userAnswer.slice().sort((x, y) => x - y);
+          const b = q.correctIndices.slice().sort((x, y) => x - y);
+          return a.length === b.length && a.every((v, i) => v === b[i]);
+        }
+        if (q.type === "numeric") {
+          const parsed = parseGermanNumber(userAnswer);
+          if (parsed === null) return false;
+          return Math.abs(parsed - q.answer) <= (q.tolerance || 0.05);
+        }
+        return false;
+      }
+
+      function startQuizSession() {
+        stopExamTimer();
+        let pool = LEARNING.quizQuestions.slice();
+        if (state.quizMode === "topic") {
+          if (state.quizTopic !== "all") pool = pool.filter(q => q.topic === state.quizTopic);
+          pool = shuffle(pool);
+        } else {
+          // Balanced 20-question Klausur-Simulation (5 per topic)
+          const picked = [];
+          LEARNING.topics.forEach(t => {
+            const tq = shuffle(LEARNING.quizQuestions.filter(q => q.topic === t.id));
+            picked.push(...tq.slice(0, 5));
+          });
+          pool = shuffle(picked);
+        }
+
+        state.quizActive = {
+          mode: state.quizMode,
+          questions: pool,
+          index: 0,
+          answers: {}, // qId -> answer
+          checked: {}, // qId -> boolean (for topic mode immediate feedback)
+          finished: false,
+          timerSec: state.quizMode === "exam" && state.examDurationMin > 0 ? state.examDurationMin * 60 : null,
+          timerId: null
+        };
+
+        if (state.quizActive.timerSec !== null) {
+          state.quizActive.timerId = setInterval(() => {
+            if (!state.quizActive || state.quizActive.finished) {
+              stopExamTimer();
+              return;
+            }
+            state.quizActive.timerSec--;
+            const el = document.getElementById("exam-timer-display");
+            if (el) {
+              el.textContent = formatTimer(state.quizActive.timerSec);
+              el.classList.toggle("is-low", state.quizActive.timerSec <= 180);
+            }
+            if (state.quizActive.timerSec <= 0) {
+              finishQuizSession();
+            }
+          }, 1000);
+        }
+
+        renderCurrentView();
+      }
+
+      function formatTimer(sec) {
+        const s = Math.max(0, sec);
+        const m = Math.floor(s / 60);
+        const r = s % 60;
+        return `${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
+      }
+
+      function finishQuizSession() {
+        stopExamTimer();
+        if (!state.quizActive) return;
+        state.quizActive.finished = true;
+
+        let correctCount = 0;
+        state.quizActive.questions.forEach(q => {
+          const ok = evaluateQuestion(q, state.quizActive.answers[q.id]);
+          if (ok) correctCount++;
+          progress.quizAnswers[q.id] = { correct: ok };
+        });
+
+        if (state.quizActive.mode === "exam") {
+          const pct = Math.round((correctCount / state.quizActive.questions.length) * 100);
+          const g = ihkGrade(pct);
+          progress.examHistory.unshift({
+            date: new Date().toLocaleDateString("de-DE"),
+            pct,
+            grade: g.grade,
+            passed: g.passed
+          });
+          progress.examHistory = progress.examHistory.slice(0, 8);
+        }
+        saveProgress();
+        renderCurrentView();
+      }
+
+      function renderQuiz(main) {
+        const qa = state.quizActive;
+
+        // Setup Screen
+        if (!qa) {
+          const topicOpts = [
+            { value: "all", label: `Alle Themen gemischt (${LEARNING.quizQuestions.length} Fragen)` },
+            ...LEARNING.topics.map(t => ({
+              value: t.id,
+              label: `${t.title} (${LEARNING.quizQuestions.filter(q => q.topic === t.id).length} Fragen)`
+            }))
+          ];
+
+          const timerOpts = [
+            { value: "0", label: "Ohne Zeitlimit" },
+            { value: "20", label: "20 Minuten" },
+            { value: "30", label: "30 Minuten (Empfohlen)" },
+            { value: "45", label: "45 Minuten" }
+          ];
+
+          main.innerHTML = `
+            <div class="view-header">
+              <div>
+                <div class="view-kicker">Prüfungstraining</div>
+                <h1 class="view-title">Quiz & Klausur-Simulation</h1>
+                <p class="view-subtitle">Übe gezielt einzelne Themen mit direktem Feedback oder teste dich unter echten Bedingungen in der 20-Fragen-Klausur-Simulation mit IHK-Notenschlüssel.</p>
+              </div>
+            </div>
+
+            <div class="tab-row">
+              <button type="button" class="pill-btn ${state.quizMode === "topic" ? "is-active" : ""}" id="mode-topic">Themen-Quiz (Sofort-Feedback)</button>
+              <button type="button" class="pill-btn ${state.quizMode === "exam" ? "is-active" : ""}" id="mode-exam">Klausur-Simulation (20 Fragen · Note 1–6)</button>
+            </div>
+
+            <div class="card quiz-box">
+              ${state.quizMode === "topic" ? `
+                <h2 style="font-size:1.35rem; margin-bottom:8px;">Themen-Quiz konfigurieren</h2>
+                <p style="color:var(--text-muted); font-size:0.92rem; margin-bottom:18px;">Nach jeder Frage erhältst du sofort die Auswertung inklusive kurzer Erklärung. Enthält Single-Choice, Mehrfachauswahl und Fachrechnen.</p>
+                <div style="margin-bottom:20px;">
+                  <div style="font-size:0.82rem; color:var(--text-muted); margin-bottom:6px;">Prüfungsgebiet wählen</div>
+                  ${renderDropdownHtml("quiz-topic", topicOpts, state.quizTopic, "Prüfungsgebiet für Quiz wählen")}
+                </div>
+                <button type="button" class="btn btn-primary" id="btn-start-quiz">Themen-Quiz starten</button>
+              ` : `
+                <h2 style="font-size:1.35rem; margin-bottom:8px;">Klausur-Simulation (IHK-Bewertung)</h2>
+                <p style="color:var(--text-muted); font-size:0.92rem; margin-bottom:18px;">20 zufällig ausgewählte Fragen (je 5 aus Fisch, Fleisch, Saucen & Fonds und Fachrechnen). Auswertung am Ende mit Prozentzahl, Note (1–6) und Bestanden-Status ab 50 %.</p>
+                <div style="margin-bottom:20px;">
+                  <div style="font-size:0.82rem; color:var(--text-muted); margin-bottom:6px;">Zeitlimit</div>
+                  ${renderDropdownHtml("exam-timer", timerOpts, String(state.examDurationMin), "Zeitlimit wählen")}
+                </div>
+                <button type="button" class="btn btn-primary" id="btn-start-quiz">Klausur-Simulation starten</button>
+              `}
+            </div>
+
+            ${progress.examHistory.length ? `
+              <div class="card quiz-box" style="margin-top:18px;">
+                <h3 style="font-size:1.05rem; margin-bottom:12px;">Letzte Klausur-Simulationen</h3>
+                <div style="display:flex; flex-direction:column; gap:8px;">
+                  ${progress.examHistory.map(h => `
+                    <div style="display:flex; justify-content:space-between; align-items:center; padding:10px 12px; background:var(--bg-elevated); border-radius:8px; border:1px solid var(--border); font-size:0.88rem;">
+                      <span>${esc(h.date)}</span>
+                      <div style="display:flex; align-items:center; gap:10px;">
+                        <span style="font-family:var(--font-mono);">${h.pct} %</span>
+                        <span class="badge ${h.passed ? "badge-herb" : "badge-danger"}">Note ${esc(h.grade)} · ${h.passed ? "Bestanden" : "Nicht bestanden"}</span>
+                      </div>
+                    </div>
+                  `).join("")}
+                </div>
+              </div>
+            ` : ""}
+          `;
+
+          main.querySelector("#mode-topic").addEventListener("click", () => { state.quizMode = "topic"; renderCurrentView(); });
+          main.querySelector("#mode-exam").addEventListener("click", () => { state.quizMode = "exam"; renderCurrentView(); });
+          bindDropdown(main, "quiz-topic", (v) => { state.quizTopic = v; renderCurrentView(); });
+          bindDropdown(main, "exam-timer", (v) => { state.examDurationMin = Number(v); renderCurrentView(); });
+          main.querySelector("#btn-start-quiz").addEventListener("click", startQuizSession);
+          return;
+        }
+
+        // Results Screen
+        if (qa.finished) {
+          const total = qa.questions.length;
+          const correct = qa.questions.filter(q => evaluateQuestion(q, qa.answers[q.id])).length;
+          const pct = Math.round((correct / total) * 100);
+          const gradeInfo = ihkGrade(pct);
+
+          main.innerHTML = `
+            <div class="quiz-box">
+              <div class="card" style="text-align:center; padding:28px 22px; margin-bottom:18px;">
+                <span class="badge ${gradeInfo.passed ? "badge-herb" : "badge-danger"}" style="margin-bottom:10px;">
+                  ${gradeInfo.passed ? "Bestanden (≥ 50 %)" : "Noch nicht bestanden (< 50 %)"}
+                </span>
+                <h1 style="font-size:2rem; margin-bottom:6px;">${pct} % · Note ${gradeInfo.grade} (${gradeInfo.label})</h1>
+                <p style="color:var(--text-muted); margin-bottom:18px;">Du hast <strong>${correct} von ${total}</strong> Fragen richtig beantwortet.</p>
+                <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+                  <button type="button" class="btn btn-primary" id="btn-retry-quiz">Neue Runde starten</button>
+                  <button type="button" class="btn" id="btn-back-setup">Zur Auswahl</button>
+                </div>
+              </div>
+
+              <div class="card" style="margin-bottom:18px;">
+                <h3 style="margin-bottom:12px;">Auswertung nach Thema</h3>
+                <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:10px;">
+                  ${LEARNING.topics.map(t => {
+                    const tqs = qa.questions.filter(q => q.topic === t.id);
+                    if (!tqs.length) return "";
+                    const tok = tqs.filter(q => evaluateQuestion(q, qa.answers[q.id])).length;
+                    const tpct = Math.round((tok / tqs.length) * 100);
+                    return `
+                      <div class="card-subtle">
+                        <div style="font-size:0.84rem; color:var(--text-muted);">${esc(t.title)}</div>
+                        <div style="font-family:var(--font-mono); font-size:1.25rem; font-weight:700; margin:4px 0;">${tok} / ${tqs.length} (${tpct} %)</div>
+                        <div class="progress-bar"><div class="progress-fill" style="width:${tpct}%"></div></div>
+                      </div>
+                    `;
+                  }).join("")}
+                </div>
+              </div>
+
+              <h3 style="margin-bottom:12px;">Detaillierte Lösungsübersicht</h3>
+              <div style="display:flex; flex-direction:column; gap:12px;">
+                ${qa.questions.map((q, idx) => {
+                  const ok = evaluateQuestion(q, qa.answers[q.id]);
+                  let correctText = "";
+                  if (q.type === "single") correctText = q.options[q.correctIndex];
+                  else if (q.type === "multi") correctText = q.correctIndices.map(i => q.options[i]).join(" · ");
+                  else correctText = `${fmtNum(q.answer, Number.isInteger(q.answer) ? 0 : 2)} ${q.unit}`;
+                  return `
+                    <div class="card" style="border-color:${ok ? "var(--herb-border)" : "var(--danger-border)"};">
+                      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+                        <span class="badge">${idx + 1}. ${esc(getTopicLabel(q.topic))}</span>
+                        <span class="badge ${ok ? "badge-herb" : "badge-danger"}">${ok ? "Richtig" : "Falsch"}</span>
+                      </div>
+                      <p style="font-weight:600; margin-bottom:8px;">${esc(q.question)}</p>
+                      <p style="font-size:0.86rem; color:#a6d4b2; margin-bottom:6px;"><strong>Richtige Antwort:</strong> ${esc(correctText)}</p>
+                      <p style="font-size:0.86rem; color:var(--text-muted);">${esc(q.explanation)}</p>
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+            </div>
+          `;
+
+          main.querySelector("#btn-retry-quiz").addEventListener("click", startQuizSession);
+          main.querySelector("#btn-back-setup").addEventListener("click", () => { state.quizActive = null; renderCurrentView(); });
+          return;
+        }
+
+        // Active Question Screen
+        const q = qa.questions[qa.index];
+        const total = qa.questions.length;
+        const userAns = qa.answers[q.id];
+        const isChecked = qa.mode === "topic" && !!qa.checked[q.id];
+        const isCorrect = isChecked ? evaluateQuestion(q, userAns) : false;
+
+        main.innerHTML = `
+          <div class="quiz-box">
+            <div class="toolbar">
+              <div class="toolbar-group">
+                <span class="badge badge-accent">${qa.mode === "exam" ? "Klausur-Simulation" : "Themen-Quiz"}</span>
+                <span class="badge">${esc(getTopicLabel(q.topic))}</span>
+                <span style="font-size:0.88rem; color:var(--text-muted);">Frage <strong>${qa.index + 1}</strong> / ${total}</span>
+              </div>
+              <div class="toolbar-group">
+                ${qa.timerSec !== null ? `<span class="timer-pill ${qa.timerSec <= 180 ? "is-low" : ""}" id="exam-timer-display">${formatTimer(qa.timerSec)}</span>` : ""}
+                <button type="button" class="btn btn-ghost btn-sm" id="btn-abort-quiz">Beenden</button>
+              </div>
+            </div>
+
+            <div class="progress-bar" style="margin-bottom:18px;">
+              <div class="progress-fill" style="width:${Math.round(((qa.index + 1) / total) * 100)}%"></div>
+            </div>
+
+            <div class="card">
+              <div style="font-size:0.78rem; color:var(--text-dim); margin-bottom:8px;">
+                ${q.type === "multi" ? "Mehrfachauswahl · wähle alle richtigen Antworten" : q.type === "numeric" ? "Fachrechnen · Zahl eingeben (Komma oder Punkt)" : "Single-Choice · eine Antwort richtig"}
+              </div>
+              <h2 style="font-size:1.22rem; line-height:1.4; margin-bottom:6px;">${esc(q.question)}</h2>
+
+              ${q.type === "single" ? `
+                <div class="option-list">
+                  ${q.options.map((opt, i) => {
+                    let cls = "";
+                    if (isChecked) {
+                      if (i === q.correctIndex) cls = "is-correct";
+                      else if (Number(userAns) === i) cls = "is-wrong";
+                    } else if (Number(userAns) === i) {
+                      cls = "is-selected";
+                    }
+                    return `
+                      <button type="button" class="option-btn ${cls}" data-opt-single="${i}" ${isChecked ? "disabled" : ""}>
+                        <span class="option-key">${String.fromCharCode(65 + i)}</span>
+                        <span>${esc(opt)}</span>
+                      </button>
+                    `;
+                  }).join("")}
+                </div>
+              ` : q.type === "multi" ? `
+                <div class="option-list">
+                  ${q.options.map((opt, i) => {
+                    const selected = Array.isArray(userAns) && userAns.includes(i);
+                    let cls = "";
+                    if (isChecked) {
+                      if (q.correctIndices.includes(i)) cls = "is-correct";
+                      else if (selected) cls = "is-wrong";
+                    } else if (selected) {
+                      cls = "is-selected";
+                    }
+                    return `
+                      <button type="button" class="option-btn ${cls}" data-opt-multi="${i}" ${isChecked ? "disabled" : ""}>
+                        <span class="option-key">${selected ? "✓" : ""}</span>
+                        <span>${esc(opt)}</span>
+                      </button>
+                    `;
+                  }).join("")}
+                </div>
+              ` : `
+                <div class="input-row" style="margin:18px 0;">
+                  <div class="input-with-unit">
+                    <input type="text" inputmode="decimal" class="text-input" id="quiz-num-input" value="${esc(userAns ?? "")}" placeholder="${esc(q.placeholder || "Antwort")}" ${isChecked ? "disabled" : ""} aria-label="Rechenergebnis eingeben">
+                    <span class="unit-tag">${esc(q.unit)}</span>
+                  </div>
+                </div>
+              `}
+
+              ${isChecked ? `
+                <div class="feedback-box ${isCorrect ? "is-ok" : "is-err"}">
+                  <strong style="display:block; margin-bottom:4px;">${isCorrect ? "Richtig!" : "Nicht ganz richtig."}</strong>
+                  <p>${esc(q.explanation)}</p>
+                </div>
+              ` : ""}
+
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:20px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-sm" id="btn-prev-q" ${qa.index === 0 ? "disabled style='opacity:0.4;'" : ""}>Zurück</button>
+                <div style="display:flex; gap:10px;">
+                  ${qa.mode === "topic" && !isChecked ? `
+                    <button type="button" class="btn btn-primary" id="btn-check-q">Antwort prüfen</button>
+                  ` : qa.index < total - 1 ? `
+                    <button type="button" class="btn btn-primary" id="btn-next-q">Nächste Frage</button>
+                  ` : `
+                    <button type="button" class="btn btn-primary" id="btn-finish-q">${qa.mode === "exam" ? "Klausur abgeben" : "Ergebnis anzeigen"}</button>
+                  `}
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+
+        main.querySelector("#btn-abort-quiz").addEventListener("click", () => {
+          openModal({
+            title: "Runde beenden?",
+            bodyHtml: "<p>Möchtest du diese Runde abbrechen und zur Quiz-Auswahl zurückkehren?</p>",
+            buttons: [
+              { label: "Weitermachen", variant: "btn-ghost" },
+              {
+                label: "Beenden",
+                variant: "btn-danger",
+                onClick: () => {
+                  stopExamTimer();
+                  state.quizActive = null;
+                  renderCurrentView();
+                }
+              }
+            ]
+          });
+        });
+
+        main.querySelectorAll("[data-opt-single]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            qa.answers[q.id] = Number(btn.getAttribute("data-opt-single"));
+            renderCurrentView();
+          });
+        });
+
+        main.querySelectorAll("[data-opt-multi]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const idx = Number(btn.getAttribute("data-opt-multi"));
+            const cur = Array.isArray(qa.answers[q.id]) ? qa.answers[q.id].slice() : [];
+            const pos = cur.indexOf(idx);
+            if (pos >= 0) cur.splice(pos, 1);
+            else cur.push(idx);
+            qa.answers[q.id] = cur;
+            renderCurrentView();
+          });
+        });
+
+        const numInput = main.querySelector("#quiz-num-input");
+        if (numInput) {
+          numInput.addEventListener("input", () => {
+            qa.answers[q.id] = numInput.value;
+          });
+          numInput.addEventListener("keydown", (e) => {
+            if (e.key === "Enter") {
+              const checkBtn = main.querySelector("#btn-check-q");
+              const nextBtn = main.querySelector("#btn-next-q");
+              if (checkBtn) checkBtn.click();
+              else if (nextBtn) nextBtn.click();
+            }
+          });
+        }
+
+        const prevBtn = main.querySelector("#btn-prev-q");
+        if (prevBtn) prevBtn.addEventListener("click", () => {
+          if (qa.index > 0) { qa.index--; renderCurrentView(); }
+        });
+
+        const checkBtn = main.querySelector("#btn-check-q");
+        if (checkBtn) checkBtn.addEventListener("click", () => {
+          qa.checked[q.id] = true;
+          progress.quizAnswers[q.id] = { correct: evaluateQuestion(q, qa.answers[q.id]) };
+          saveProgress();
+          renderCurrentView();
+        });
+
+        const nextBtn = main.querySelector("#btn-next-q");
+        if (nextBtn) nextBtn.addEventListener("click", () => {
+          qa.index++;
+          renderCurrentView();
+        });
+
+        const finishBtn = main.querySelector("#btn-finish-q");
+        if (finishBtn) finishBtn.addEventListener("click", finishQuizSession);
+      }
+
+      // ============================================================
+      // VIEW 5: FACHRECHNEN-TRAINER
+      // ============================================================
+      function randInt(min, max) {
+        return Math.floor(Math.random() * (max - min + 1)) + min;
+      }
+
+      function pick(arr) {
+        return arr[Math.floor(Math.random() * arr.length)];
+      }
+
+      function generateCalcProblem(type) {
+        const chosen = type === "all"
+          ? pick(["loss_pct", "reinmenge", "rohmenge", "portions", "mwst_brutto", "mwst_netto", "mwst_from_tax"])
+          : type;
+
+        const vegItems = ["Möhren", "Kartoffeln", "Sellerie", "Spargel", "Zwiebeln"];
+        const meatItems = ["Schweinenacken", "Rinderkeule", "Roastbeef", "Kalbskeule", "Schweinekotelett", "Lachsfilet"];
+
+        if (chosen === "loss_pct") {
+          const item = pick([...vegItems, ...meatItems]);
+          const roh = randInt(8, 50);
+          const lossPct = pick([10, 12.5, 15, 18, 20, 22.5, 25, 30]);
+          const rein = Number((roh * (1 - lossPct / 100)).toFixed(3));
+          const lossKg = Number((roh - rein).toFixed(3));
+          return {
+            category: "Materialverlust · Verlust in %",
+            prompt: `Du kaufst ${fmtNum(roh, 2)} kg ${item} (Rohmenge) ein. Nach dem Putzen/Parieren bleiben ${fmtNum(rein, 2)} kg Reinmenge übrig. Wie hoch ist der Materialverlust in Prozent?`,
+            answer: lossPct,
+            unit: "%",
+            tolerance: 0.15,
+            steps: [
+              `Rohmenge = ${fmtNum(roh, 2)} kg (= 100 %)`,
+              `Verlust in kg = ${fmtNum(roh, 2)} kg − ${fmtNum(rein, 2)} kg = ${fmtNum(lossKg, 2)} kg`,
+              `Dreisatz: (${fmtNum(lossKg, 2)} kg × 100 %) ÷ ${fmtNum(roh, 2)} kg = ${fmtNum(lossPct, 2)} %`
+            ]
+          };
+        }
+
+        if (chosen === "reinmenge") {
+          const item = pick(meatItems);
+          const roh = randInt(4, 24) * 0.5;
+          const lossPct = pick([4, 5, 8, 10, 12, 15, 18, 20]);
+          const rein = Number((roh * (100 - lossPct) / 100).toFixed(3));
+          return {
+            category: "Material- / Garverlust · Reinmenge",
+            prompt: `Für den Abendservice stehen ${fmtNum(roh, 2)} kg ${item} (Rohgewicht) bereit. Du rechnest mit ${lossPct} % Verlust. Wie viel kg Reinmenge bleiben übrig?`,
+            answer: rein,
+            unit: "kg",
+            tolerance: 0.02,
+            steps: [
+              `Rohmenge = ${fmtNum(roh, 2)} kg (= 100 %)`,
+              `Reinmenge in % = 100 % − ${lossPct} % = ${100 - lossPct} %`,
+              `Rechnung: (${fmtNum(roh, 2)} kg × ${100 - lossPct}) ÷ 100 = ${fmtNum(rein, 3)} kg`
+            ]
+          };
+        }
+
+        if (chosen === "rohmenge") {
+          const item = pick([...vegItems, ...meatItems]);
+          const guests = pick([40, 50, 60, 80, 100, 120, 150, 200]);
+          const portionG = pick([120, 150, 180, 200]);
+          const lossPct = pick([10, 15, 20, 25]);
+          const reinKg = (guests * portionG) / 1000;
+          const reinPct = 100 - lossPct;
+          const rohKg = Number(((reinKg * 100) / reinPct).toFixed(2));
+          return {
+            category: "Materialverlust · Bestellmenge (Rohmenge)",
+            prompt: `Du planst für ${guests} Gäste je ${portionG} g ${item} auf dem Teller (= ${fmtNum(reinKg, 2)} kg Reinmenge). Der Putz-/Parierverlust beträgt ${lossPct} %. Wie viel kg Rohware musst du bestellen?`,
+            answer: rohKg,
+            unit: "kg",
+            tolerance: 0.06,
+            steps: [
+              `Benötigte Reinmenge = ${guests} × ${portionG} g = ${fmtNum(reinKg, 2)} kg`,
+              `Die Reinmenge entspricht 100 % − ${lossPct} % = ${reinPct} % (nicht 100 %!)`,
+              `Dreisatz: (${fmtNum(reinKg, 2)} kg × 100) ÷ ${reinPct} = ${fmtNum(rohKg, 2)} kg Rohmenge`
+            ]
+          };
+        }
+
+        if (chosen === "portions") {
+          const item = pick(meatItems);
+          const roh = randInt(5, 14);
+          const lossPct = pick([5, 8, 10, 12, 15]);
+          const portionG = pick([120, 150, 180, 200]);
+          const reinG = roh * 1000 * (100 - lossPct) / 100;
+          const exactPortions = reinG / portionG;
+          const fullPortions = Math.floor(exactPortions);
+          return {
+            category: "Materialverlust · Ganze Portionen",
+            prompt: `Du erhältst ${fmtNum(roh, 2)} kg ${item} mit ${lossPct} % Parierverlust. Wie viele ganze Portionen à ${portionG} g kannst du daraus schneiden?`,
+            answer: fullPortions,
+            unit: "Portionen",
+            tolerance: 0.01,
+            steps: [
+              `Rohmenge = ${roh * 1000} g (= 100 %)`,
+              `Reinmenge = ${roh * 1000} g × ${100 - lossPct} % = ${fmtNum(reinG, 1)} g`,
+              `Portionen = ${fmtNum(reinG, 1)} g ÷ ${portionG} g = ${fmtNum(exactPortions, 2)} → abgerundet ${fullPortions} ganze Portionen`
+            ]
+          };
+        }
+
+        if (chosen === "mwst_brutto") {
+          const rate = pick([7, 19]);
+          const netto = Number((randInt(25, 240) + pick([0, 0.2, 0.5, 0.8])).toFixed(2));
+          const brutto = Number((netto * (1 + rate / 100)).toFixed(2));
+          const tax = Number((brutto - netto).toFixed(2));
+          return {
+            category: `Mehrwertsteuer (${rate} %) · Netto → Brutto`,
+            prompt: `Eine Warenlieferung kostet ${fmtNum(netto, 2)} € netto zuzüglich ${rate} % Mehrwertsteuer. Wie hoch ist der Bruttopreis?`,
+            answer: brutto,
+            unit: "€",
+            tolerance: 0.03,
+            steps: [
+              `Nettopreis = ${fmtNum(netto, 2)} € (= 100 %)`,
+              `MwSt (${rate} %) = ${fmtNum(netto, 2)} € × ${rate / 100} = ${fmtNum(tax, 2)} €`,
+              `Bruttopreis (${100 + rate} %) = ${fmtNum(netto, 2)} € × ${fmtNum(1 + rate / 100, 2)} = ${fmtNum(brutto, 2)} €`
+            ]
+          };
+        }
+
+        if (chosen === "mwst_netto") {
+          const rate = pick([7, 19]);
+          const netto = Number((randInt(30, 220) + pick([0, 0.5])).toFixed(2));
+          const brutto = Number((netto * (1 + rate / 100)).toFixed(2));
+          return {
+            category: `Mehrwertsteuer (${rate} %) · Brutto → Netto`,
+            prompt: `Auf der Rechnung steht ein Bruttopreis von ${fmtNum(brutto, 2)} € inklusive ${rate} % Mehrwertsteuer. Berechne den Nettopreis!`,
+            answer: netto,
+            unit: "€",
+            tolerance: 0.03,
+            steps: [
+              `Bruttopreis = ${fmtNum(brutto, 2)} € entspricht ${100 + rate} %`,
+              `Achtung: Nicht einfach ${rate} % abziehen, sondern durch ${fmtNum(1 + rate / 100, 2)} teilen!`,
+              `Nettopreis (100 %) = ${fmtNum(brutto, 2)} € ÷ ${fmtNum(1 + rate / 100, 2)} = ${fmtNum(netto, 2)} €`
+            ]
+          };
+        }
+
+        // mwst_from_tax
+        const rate = pick([7, 19]);
+        const netto = randInt(4, 30) * 10;
+        const tax = Number((netto * rate / 100).toFixed(2));
+        return {
+          category: `Mehrwertsteuer (${rate} %) · Aus MwSt-Betrag`,
+          prompt: `Die ${rate} % Mehrwertsteuer auf einer Rechnung beträgt genau ${fmtNum(tax, 2)} €. Wie hoch ist der Nettopreis?`,
+          answer: netto,
+          unit: "€",
+          tolerance: 0.05,
+          steps: [
+            `${rate} % entsprechen ${fmtNum(tax, 2)} €`,
+            `1 % = ${fmtNum(tax, 2)} € ÷ ${rate} = ${fmtNum(tax / rate, 2)} €`,
+            `Nettopreis (100 %) = ${fmtNum(tax / rate, 2)} € × 100 = ${fmtNum(netto, 2)} €`
+          ]
+        };
+      }
+
+      function renderCalc(main) {
+        if (!state.calcProblem) {
+          state.calcProblem = generateCalcProblem(state.calcType);
+          state.calcFeedback = null;
+        }
+        const prob = state.calcProblem;
+
+        const calcTypes = [
+          { value: "all", label: "Alle Aufgabentypen gemischt" },
+          { value: "loss_pct", label: "Materialverlust: Verlust in %" },
+          { value: "reinmenge", label: "Material-/Garverlust: Reinmenge" },
+          { value: "rohmenge", label: "Materialverlust: Bestellmenge (Rohmenge)" },
+          { value: "portions", label: "Materialverlust: Ganze Portionen" },
+          { value: "mwst_brutto", label: "Mehrwertsteuer: Netto → Brutto" },
+          { value: "mwst_netto", label: "Mehrwertsteuer: Brutto → Netto" },
+          { value: "mwst_from_tax", label: "Mehrwertsteuer: Aus MwSt-Betrag" }
+        ];
+
+        main.innerHTML = `
+          <div class="view-header">
+            <div>
+              <div class="view-kicker">Praxis-Trainer</div>
+              <h1 class="view-title">Fachrechnen-Trainer</h1>
+              <p class="view-subtitle">Endlos zufällige Küchen-Rechenaufgaben zu Materialverlust, Garverlust und Mehrwertsteuer (7 % / 19 %) — mit Dreisatz-Lösungsweg und Formelsammlung.</p>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <span class="badge badge-herb">${progress.calcCorrect} richtig</span>
+              <span class="badge badge-accent">Serie: ${progress.calcStreak}</span>
+            </div>
+          </div>
+
+          <div class="toolbar">
+            ${renderDropdownHtml("calc-type", calcTypes, state.calcType, "Rechenart wählen")}
+            <div class="toolbar-group">
+              <button type="button" class="btn btn-sm ${state.calcShowFormulas ? "btn-primary" : ""}" id="btn-toggle-formulas">
+                <span>${state.calcShowFormulas ? "Formelsammlung ausblenden" : "Formelsammlung anzeigen"}</span>
+              </button>
+              <button type="button" class="btn btn-sm" id="btn-new-calc">Neue Aufgabe</button>
+            </div>
+          </div>
+
+          ${state.calcShowFormulas ? `
+            <div class="card" style="margin-bottom:18px; border-color:var(--accent-border);">
+              <h3 style="font-family:var(--font-serif); margin-bottom:4px;">Formelsammlung (BS03 Fachrechnen)</h3>
+              <p style="font-size:0.86rem; color:var(--text-muted);">Merke: <strong>Rohmenge = 100 %</strong> und <strong>Nettopreis = 100 %</strong>.</p>
+              <div class="formula-grid">
+                ${LEARNING.formulas.map(f => `
+                  <div class="formula-card">
+                    <span class="badge" style="margin-bottom:6px;">${esc(f.category)}</span>
+                    <h4 style="font-size:0.94rem;">${esc(f.title)}</h4>
+                    <div class="formula-expr">${esc(f.formula)}</div>
+                    <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:4px;">${esc(f.note)}</p>
+                    <p style="font-size:0.8rem; color:var(--text-dim);">Beispiel: ${esc(f.example)}</p>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          ` : ""}
+
+          <div class="card" style="max-width:780px;">
+            <span class="badge badge-accent" style="margin-bottom:10px;">${esc(prob.category)}</span>
+            <h2 style="font-size:1.2rem; line-height:1.45; margin-bottom:18px;">${esc(prob.prompt)}</h2>
+
+            <div class="input-row">
+              <div class="input-with-unit">
+                <input type="text" inputmode="decimal" class="text-input" id="calc-input" placeholder="Ergebnis (z. B. 22,5)" aria-label="Rechenergebnis" ${state.calcFeedback ? "disabled" : ""}>
+                <span class="unit-tag">${esc(prob.unit)}</span>
+              </div>
+              ${!state.calcFeedback ? `
+                <button type="button" class="btn btn-primary" id="btn-check-calc">Prüfen</button>
+                <button type="button" class="btn btn-ghost" id="btn-reveal-calc">Lösungsweg zeigen</button>
+              ` : `
+                <button type="button" class="btn btn-primary" id="btn-next-calc">Nächste Aufgabe</button>
+              `}
+            </div>
+
+            ${state.calcFeedback ? `
+              <div class="feedback-box ${state.calcFeedback.ok ? "is-ok" : "is-err"}" style="margin-top:18px;">
+                <strong style="display:block; margin-bottom:4px;">
+                  ${state.calcFeedback.ok
+                    ? `Richtig! Lösung: ${fmtNum(prob.answer, Number.isInteger(prob.answer) ? 0 : 2)} ${esc(prob.unit)}`
+                    : state.calcFeedback.revealed
+                      ? `Lösung: ${fmtNum(prob.answer, Number.isInteger(prob.answer) ? 0 : 2)} ${esc(prob.unit)}`
+                      : `Leider nicht korrekt. Richtige Lösung: ${fmtNum(prob.answer, Number.isInteger(prob.answer) ? 0 : 2)} ${esc(prob.unit)}`}
+                </strong>
+                <div style="font-size:0.84rem; color:var(--text-muted); margin-top:8px;">Schritt-für-Schritt-Lösungsweg:</div>
+                <ol class="step-list">
+                  ${prob.steps.map(s => `<li>${esc(s)}</li>`).join("")}
+                </ol>
+              </div>
+            ` : ""}
+          </div>
+        `;
+
+        bindDropdown(main, "calc-type", (val) => {
+          state.calcType = val;
+          state.calcProblem = generateCalcProblem(val);
+          state.calcFeedback = null;
+          renderCurrentView();
+        });
+
+        main.querySelector("#btn-toggle-formulas").addEventListener("click", () => {
+          state.calcShowFormulas = !state.calcShowFormulas;
+          renderCurrentView();
+        });
+
+        main.querySelector("#btn-new-calc").addEventListener("click", () => {
+          state.calcProblem = generateCalcProblem(state.calcType);
+          state.calcFeedback = null;
+          renderCurrentView();
+        });
+
+        const input = main.querySelector("#calc-input");
+        if (input && !state.calcFeedback) {
+          setTimeout(() => input.focus(), 20);
+          input.addEventListener("keydown", (e) => {
+            if (e.key === "Enter") {
+              const btn = main.querySelector("#btn-check-calc");
+              if (btn) btn.click();
+            }
+          });
+        }
+
+        const checkBtn = main.querySelector("#btn-check-calc");
+        if (checkBtn) checkBtn.addEventListener("click", () => {
+          const val = parseGermanNumber(input.value);
+          if (val === null) {
+            input.focus();
+            return;
+          }
+          const ok = Math.abs(val - prob.answer) <= prob.tolerance;
+          progress.calcSolved++;
+          if (ok) {
+            progress.calcCorrect++;
+            progress.calcStreak++;
+          } else {
+            progress.calcStreak = 0;
+          }
+          saveProgress();
+          state.calcFeedback = { ok, revealed: false };
+          renderCurrentView();
+        });
+
+        const revealBtn = main.querySelector("#btn-reveal-calc");
+        if (revealBtn) revealBtn.addEventListener("click", () => {
+          progress.calcStreak = 0;
+          saveProgress();
+          state.calcFeedback = { ok: false, revealed: true };
+          renderCurrentView();
+        });
+
+        const nextBtn = main.querySelector("#btn-next-calc");
+        if (nextBtn) nextBtn.addEventListener("click", () => {
+          state.calcProblem = generateCalcProblem(state.calcType);
+          state.calcFeedback = null;
+          renderCurrentView();
+        });
+      }
+
+      // ============================================================
+      // VIEW 6: VOLLTEXTSUCHE & GLOSSAR
+      // ============================================================
+      function highlightSnippet(text, query) {
+        const lower = text.toLowerCase();
+        const q = query.toLowerCase();
+        const idx = lower.indexOf(q);
+        let start = Math.max(0, idx - 75);
+        let end = Math.min(text.length, (idx >= 0 ? idx + q.length : 0) + 125);
+        let slice = (start > 0 ? "…" : "") + text.slice(start, end) + (end < text.length ? "…" : "");
+        const escaped = esc(slice);
+        const re = new RegExp(`(${q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})`, "gi");
+        return escaped.replace(re, "<mark>$1</mark>");
+      }
+
+      function renderSearch(main) {
+        const q = state.searchQuery.trim();
+        const qLower = q.toLowerCase();
+
+        // Search across raw BS03 documents + flashcards + glossary
+        const docHits = q.length >= 2
+          ? (RESOURCES.documents || []).filter(d => (d.searchText || "").includes(qLower) || d.title.toLowerCase().includes(qLower))
+          : [];
+
+        const cardHits = q.length >= 2
+          ? LEARNING.flashcards.filter(c => c.front.toLowerCase().includes(qLower) || c.back.toLowerCase().includes(qLower))
+          : [];
+
+        const glossaryList = LEARNING.glossary
+          .filter(g => state.glossaryTopic === "all" || g.topic === state.glossaryTopic)
+          .filter(g => !q || g.term.toLowerCase().includes(qLower) || g.definition.toLowerCase().includes(qLower))
+          .sort((a, b) => a.term.localeCompare(b.term, "de"));
+
+        const topicOpts = [
+          { value: "all", label: `Alle Themen (${LEARNING.glossary.length} Begriffe)` },
+          ...LEARNING.topics.map(t => ({
+            value: t.id,
+            label: `${t.title} (${LEARNING.glossary.filter(g => g.topic === t.id).length})`
+          }))
+        ];
+
+        main.innerHTML = `
+          <div class="view-header">
+            <div>
+              <div class="view-kicker">Nachschlagen</div>
+              <h1 class="view-title">Volltextsuche & Fachbegriffe-Glossar</h1>
+              <p class="view-subtitle">Durchsuche alle ${RESOURCES.stats?.totalDocuments || 16} Original-Arbeitsblätter, Karteikarten und ${LEARNING.glossary.length} wichtige Fachbegriffe blitzschnell.</p>
+            </div>
+          </div>
+
+          <div class="toolbar">
+            <div style="flex:1; min-width:240px;">
+              <input type="search" class="text-input" id="global-search-input" value="${esc(state.searchQuery)}" placeholder="Begriff suchen (z. B. Maillard, Liaison, Baumkurre, 107 %, Kollagen)…" aria-label="Volltextsuche">
+            </div>
+            ${renderDropdownHtml("glossary-topic", topicOpts, state.glossaryTopic, "Glossar nach Thema filtern")}
+          </div>
+
+          ${q.length >= 2 ? `
+            <section style="margin-bottom:28px;">
+              <h2 style="font-size:1.22rem; margin-bottom:12px;">Treffer in Arbeitsblättern & Karten (${docHits.length + cardHits.length})</h2>
+              ${docHits.length + cardHits.length === 0 ? `
+                <div class="card-subtle" style="color:var(--text-muted);">Keine Treffer in den Arbeitsblättern oder Karteikarten für „${esc(q)}“.</div>
+              ` : `
+                <div style="display:flex; flex-direction:column; gap:10px;">
+                  ${docHits.map(doc => `
+                    <div class="search-result-card">
+                      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+                        <div style="display:flex; align-items:center; gap:8px;">
+                          <span class="badge badge-accent">Arbeitsblatt</span>
+                          <span class="badge">${esc(getTopicLabel(doc.topic))}</span>
+                          <strong>${esc(doc.title)}</strong>
+                        </div>
+                        <button type="button" class="btn btn-sm" data-preview-doc="${esc(doc.id)}">Öffnen</button>
+                      </div>
+                      <p style="font-size:0.86rem; color:var(--text-muted);">${highlightSnippet(doc.blocks.map(b => b.text || "").join(" "), q)}</p>
+                    </div>
+                  `).join("")}
+                  ${cardHits.slice(0, 8).map(c => `
+                    <div class="search-result-card">
+                      <div style="display:flex; align-items:center; gap:8px;">
+                        <span class="badge badge-herb">Karteikarte</span>
+                        <span class="badge">${esc(getTopicLabel(c.topic))}</span>
+                      </div>
+                      <p style="font-size:0.9rem; font-weight:600;">${highlightSnippet(c.front, q)}</p>
+                      <p style="font-size:0.86rem; color:var(--text-muted);">${highlightSnippet(c.back, q)}</p>
+                    </div>
+                  `).join("")}
+                </div>
+              `}
+            </section>
+          ` : ""}
+
+          <section>
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
+              <h2 style="font-size:1.22rem;">Fachbegriffe-Glossar (A–Z)</h2>
+              <span class="badge">${glossaryList.length} Begriffe</span>
+            </div>
+            ${glossaryList.length === 0 ? `
+              <div class="card-subtle" style="color:var(--text-muted);">Keine Glossar-Einträge gefunden.</div>
+            ` : `
+              <div class="glossary-grid">
+                ${glossaryList.map(g => `
+                  <article class="glossary-card">
+                    <div class="glossary-card-head">
+                      <h4>${esc(g.term)}</h4>
+                      <span class="badge">${esc(getTopicLabel(g.topic))}</span>
+                    </div>
+                    <p>${esc(g.definition)}</p>
+                  </article>
+                `).join("")}
+              </div>
+            `}
+          </section>
+        `;
+
+        bindDropdown(main, "glossary-topic", (val) => {
+          state.glossaryTopic = val;
+          renderCurrentView();
+        });
+
+        const searchInput = main.querySelector("#global-search-input");
+        searchInput.addEventListener("input", () => {
+          const pos = searchInput.selectionStart;
+          state.searchQuery = searchInput.value;
+          renderCurrentView();
+          const refreshed = document.getElementById("global-search-input");
+          if (refreshed) {
+            refreshed.focus();
+            refreshed.setSelectionRange(pos, pos);
+          }
+        });
+
+        main.querySelectorAll("[data-preview-doc]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const doc = (RESOURCES.documents || []).find(d => d.id === btn.getAttribute("data-preview-doc"));
+            if (!doc) return;
+            openModal({
+              title: doc.title,
+              wide: true,
+              bodyHtml: `<div style="display:flex; flex-direction:column; gap:10px;">${renderRawBlocksHtml(doc.blocks)}</div>`,
+              buttons: [{ label: "Schließen", variant: "btn-primary" }]
+            });
+          });
+        });
+      }
+
+      // Main View Router
+      function renderCurrentView() {
+        const main = document.getElementById("app-main");
+        if (!main) return;
+        if (state.view === "dashboard") renderDashboard(main);
+        else if (state.view === "study") renderStudy(main);
+        else if (state.view === "cards") renderCards(main);
+        else if (state.view === "quiz") renderQuiz(main);
+        else if (state.view === "calc") renderCalc(main);
+        else if (state.view === "search") renderSearch(main);
+      }
+
+      // Initial Boot
+      renderNav();
+      updateReadinessIndicators();
+      rebuildCardDeck(false);
+      renderCurrentView();
+    })();
+  </script>
+</body>
+</html>
