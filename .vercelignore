@@ -1,0 +1,10 @@
+data/
+dev/
+scripts/
+node_modules/
+package.json
+package-lock.json
+AGENTS.md
+README.md
+.git/
+.vscode/

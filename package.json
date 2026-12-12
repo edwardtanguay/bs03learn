@@ -1,0 +1,27 @@
+{
+  "name": "bs03learn",
+  "version": "1.0.0",
+  "description": "A German-language exam preparation web app built for 2nd-year culinary apprentices (*Ausbildung als Köchin/Koch*) preparing for the **Lernfeld-Klausur** at **Berufsschule BS03 in Hamburg**.",
+  "main": "index.js",
+  "scripts": {
+    "pd": "node scripts/parse-data.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/edwardtanguay/bs03learn.git"
+  },
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/edwardtanguay/bs03learn/issues"
+  },
+  "homepage": "https://github.com/edwardtanguay/bs03learn#readme",
+  "devDependencies": {
+    "mammoth": "^1.13.1",
+    "node-html-parser": "^9.0.20",
+    "pdfjs-dist": "^6.5.438",
+    "pngjs": "^7.0.0",
+    "word-extractor": "^1.0.4"
+  }
+}
