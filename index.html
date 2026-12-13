@@ -31,6 +31,11 @@
   <!-- Inline SVG Favicon -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23171a1e'/%3E%3Cpath d='M18 44h28M22 44V28a10 10 0 0 1 20 0v16M28 20a4 4 0 0 1 8 0' fill='none' stroke='%23c88a4b' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 
+  <!-- Modern Sans-Serif Font (Inter) with instant system fallback -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+
   <style>
     :root {
       --bg: #111315;
@@ -67,8 +72,7 @@
       --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.28);
       --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.5);
 
-      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      --font-serif: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+      --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       --font-mono: ui-monospace, "Cascadia Code", "SF Mono", Consolas, monospace;
 
       --sidebar-w: 256px;
@@ -109,8 +113,9 @@
     }
 
     h1, h2 {
-      font-family: var(--font-serif);
-      letter-spacing: -0.01em;
+      font-family: var(--font-sans);
+      font-weight: 700;
+      letter-spacing: -0.02em;
     }
 
     p { margin: 0; }
@@ -204,9 +209,10 @@
     }
 
     .brand-title {
-      font-family: var(--font-serif);
+      font-family: var(--font-sans);
       font-size: 1.12rem;
       font-weight: 700;
+      letter-spacing: -0.02em;
       color: var(--text);
       line-height: 1.15;
     }
@@ -284,6 +290,7 @@
     .readiness-mini-head strong {
       color: var(--text);
       font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
     }
 
     .progress-bar {
@@ -825,6 +832,7 @@
 
     .kpi-value {
       font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
       font-size: 1.55rem;
       font-weight: 700;
       color: var(--text);
@@ -962,6 +970,7 @@
 
     .key-num-val {
       font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
       font-size: 0.98rem;
       font-weight: 700;
       color: var(--accent-hover);
@@ -982,8 +991,10 @@
     }
 
     .study-section h3 {
-      font-family: var(--font-serif);
-      font-size: 1.15rem;
+      font-family: var(--font-sans);
+      font-size: 1.12rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
       margin-bottom: 12px;
       color: var(--text);
     }
@@ -1366,8 +1377,10 @@
     }
 
     .glossary-card h4 {
-      font-family: var(--font-serif);
-      font-size: 1.02rem;
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
       color: var(--text);
     }
 
@@ -1395,6 +1408,7 @@
 
     .timer-pill {
       font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
       font-weight: 700;
       padding: 6px 12px;
       border-radius: 999px;
@@ -2506,7 +2520,7 @@
                   ${skeletonImageHtml(t.image, t.imageAlt)}
                   <div class="topic-card-body">
                     <div class="topic-card-head">
-                      <h3 style="font-family:var(--font-serif); font-size:1.22rem;">${esc(t.title)}</h3>
+                      <h3 style="font-size:1.18rem; font-weight:700; letter-spacing:-0.015em;">${esc(t.title)}</h3>
                       <span class="badge ${m.pct >= 75 ? "badge-herb" : "badge-accent"}">${m.pct} %</span>
                     </div>
                     <p style="font-size:0.88rem; color:var(--text-muted);">${esc(t.subtitle)}</p>
@@ -3630,7 +3644,7 @@
 
           ${state.calcShowFormulas ? `
             <div class="card" style="margin-bottom:18px; border-color:var(--accent-border);">
-              <h3 style="font-family:var(--font-serif); margin-bottom:4px;">Formelsammlung (BS03 Fachrechnen)</h3>
+              <h3 style="font-weight:700; letter-spacing:-0.015em; margin-bottom:4px;">Formelsammlung (BS03 Fachrechnen)</h3>
               <p style="font-size:0.86rem; color:var(--text-muted);">Merke: <strong>Rohmenge = 100 %</strong> und <strong>Nettopreis = 100 %</strong>.</p>
               <div class="formula-grid">
                 ${LEARNING.formulas.map(f => `

@@ -101,6 +101,7 @@ The app is built specifically for passing the BS03 Lernfeld-Klausur and should i
 - **Tone:** Serious, calm, non-flashy, and genuinely useful for exam preparation.
 - **Theme:** Subtle cooking/cuisine/kitchen atmosphere (editorial kitchen-notebook feel, warm culinary accents) — **never** cartoonish, kitschy, or overdone.
 - **Color Scheme:** **"Rather dark mode" only** (no light/dark mode toggle for now). Use deep charcoal/cast-iron/slate surfaces with warm off-white/parchment text, clear hierarchy, high WCAG contrast, and restrained culinary accents (e.g., muted herb green, warm copper/amber, semantic red/green for quiz feedback).
+- **Typography:** Modern, high-legibility sans-serif only (**never use serif fonts**). Use **Inter** (loaded via Google Fonts with `display=swap` and a clean system sans-serif fallback for offline/`file://` use) for all headings and body text, with bolder/tighter heading weights (`700`, `-0.02em`) for hierarchy, and the native monospace stack with `tabular-nums` for formulas, timers, and numeric KPIs.
 - **Styling & Icons:** Vanilla CSS with CSS custom properties (`:root`) and crisp inline SVG icons (Lucide-style). No heavy UI or CSS frameworks.
 - **Motion:** Subtle, purposeful CSS transitions and micro-animations (respecting `prefers-reduced-motion`).
 
