@@ -1138,6 +1138,211 @@
       font-size: 1rem;
     }
 
+    .raw-doc-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 0 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .raw-doc-meta {
+      font-size: 0.8rem;
+      color: var(--text-dim);
+    }
+
+    .raw-pdf-link {
+      text-decoration: none;
+    }
+
+    .raw-item-list {
+      list-style: none;
+      padding: 0;
+      margin: 4px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .raw-item-entry {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+      text-align: left;
+    }
+
+    .raw-item-text {
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.94rem;
+      line-height: 1.5;
+      white-space: pre-line;
+      text-align: left;
+    }
+
+    .raw-img-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: flex-start;
+      margin: 4px 0;
+      width: 100%;
+    }
+
+    .raw-img-btn {
+      position: relative;
+      display: block;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: zoom-in;
+      text-align: left;
+      max-width: 100%;
+      border-radius: var(--radius-sm);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .raw-img-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    }
+
+    .raw-img-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .raw-doc-img {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: #181c20;
+    }
+
+    .raw-doc-img.is-loaded {
+      background: #f8f7f4;
+    }
+
+    .raw-doc-img img {
+      object-fit: contain;
+    }
+
+    .raw-img-zoom-hint {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background: rgba(17, 19, 21, 0.78);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.85;
+      pointer-events: none;
+      transition: opacity var(--transition), background var(--transition);
+    }
+
+    .raw-img-btn:hover .raw-img-zoom-hint {
+      opacity: 1;
+      background: rgba(200, 138, 75, 0.92);
+      color: #14110e;
+    }
+
+    /* Custom Accessible Image Lightbox */
+    .lightbox-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 260;
+      background: rgba(8, 10, 13, 0.88);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 180ms ease;
+    }
+
+    .lightbox-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .lightbox-dialog {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      max-width: min(94vw, 960px);
+      max-height: 92vh;
+      width: auto;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transform: scale(0.97);
+      transition: transform 180ms ease;
+    }
+
+    .lightbox-backdrop.is-open .lightbox-dialog {
+      transform: scale(1);
+    }
+
+    .lightbox-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .lightbox-caption {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text);
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .lightbox-body {
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: auto;
+      background: #121417;
+    }
+
+    .lightbox-body .img-skeleton {
+      max-width: 100%;
+      max-height: 76vh;
+      border-radius: var(--radius-sm);
+      background: #181c20;
+    }
+
+    .lightbox-body .img-skeleton.is-loaded {
+      background: #f8f7f4;
+    }
+
+    .lightbox-body .img-skeleton img {
+      max-height: 76vh;
+      width: auto;
+      max-width: 100%;
+      object-fit: contain;
+    }
+
     /* Flashcards */
     .flashcard-stage {
       max-width: 720px;
@@ -1570,6 +1775,19 @@
     </div>
   </div>
 
+  <!-- Custom Accessible Image Lightbox -->
+  <div class="lightbox-backdrop" id="lightbox-backdrop" aria-hidden="true">
+    <div class="lightbox-dialog" id="lightbox-dialog" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption">
+      <div class="lightbox-head">
+        <div class="lightbox-caption" id="lightbox-caption"></div>
+        <button type="button" class="btn btn-ghost btn-sm" id="lightbox-close-btn" aria-label="Bildansicht schließen" style="min-height:36px; padding:0 8px; flex-shrink:0;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="lightbox-body" id="lightbox-body"></div>
+    </div>
+  </div>
+
   <!-- Local Data Scripts (works on Vercel & file://) -->
   <script src="js/data-resources.js"></script>
   <script src="js/learning-content.js"></script>
@@ -1598,7 +1816,10 @@
         shuffle: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>',
         flip: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>',
         warn: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
-        link: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>'
+        link: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>',
+        pdf: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>',
+        external: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>',
+        zoom: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>'
       };
 
       const NAV_ITEMS = [
@@ -1960,13 +2181,62 @@
         }
       }
 
+      // Custom Accessible Image Lightbox
+      const lightboxBackdrop = document.getElementById("lightbox-backdrop");
+      const lightboxCaptionEl = document.getElementById("lightbox-caption");
+      const lightboxBodyEl = document.getElementById("lightbox-body");
+      const lightboxCloseBtn = document.getElementById("lightbox-close-btn");
+      let lightboxReturnFocus = null;
+
+      function openLightbox(src, alt, width, height) {
+        if (!src) return;
+        lightboxReturnFocus = document.activeElement;
+        lightboxCaptionEl.textContent = alt || "Abbildung";
+        const aspect = width > 0 && height > 0 ? `aspect-ratio:${width} / ${height};` : "";
+        lightboxBodyEl.innerHTML = `
+          <div class="img-skeleton" style="${aspect} width:${width > 0 ? `min(100%, ${Math.max(width, 480)}px)` : "100%"};">
+            <img src="${esc(src)}" alt="${esc(alt || "Abbildung")}" decoding="async">
+            <div class="img-fallback" aria-hidden="true"><span>Bild nicht verfügbar</span></div>
+          </div>
+        `;
+        initSkeletonImages(lightboxBodyEl);
+        lightboxBackdrop.classList.add("is-open");
+        lightboxBackdrop.setAttribute("aria-hidden", "false");
+        setTimeout(() => lightboxCloseBtn.focus(), 30);
+      }
+
+      function closeLightbox() {
+        lightboxBackdrop.classList.remove("is-open");
+        lightboxBackdrop.setAttribute("aria-hidden", "true");
+        if (lightboxReturnFocus && typeof lightboxReturnFocus.focus === "function") {
+          lightboxReturnFocus.focus();
+        }
+      }
+
+      lightboxCloseBtn.addEventListener("click", closeLightbox);
+      lightboxBackdrop.addEventListener("click", (e) => {
+        if (e.target === lightboxBackdrop) closeLightbox();
+      });
+
+      document.addEventListener("click", (e) => {
+        const trigger = e.target.closest("[data-lightbox-src]");
+        if (!trigger) return;
+        openLightbox(
+          trigger.getAttribute("data-lightbox-src"),
+          trigger.getAttribute("data-lightbox-alt"),
+          Number(trigger.getAttribute("data-lightbox-w")) || 0,
+          Number(trigger.getAttribute("data-lightbox-h")) || 0
+        );
+      });
+
       modalCloseBtn.addEventListener("click", closeModal);
       modalBackdrop.addEventListener("click", (e) => {
         if (e.target === modalBackdrop) closeModal();
       });
       document.addEventListener("keydown", (e) => {
         if (e.key === "Escape") {
-          if (modalBackdrop.classList.contains("is-open")) closeModal();
+          if (lightboxBackdrop.classList.contains("is-open")) closeLightbox();
+          else if (modalBackdrop.classList.contains("is-open")) closeModal();
           else closeAllDropdowns();
         }
       });
@@ -2377,9 +2647,10 @@
         openModal({
           title: doc.title,
           wide: true,
-          bodyHtml: `<div style="display:flex; flex-direction:column; gap:10px;">${renderRawBlocksHtml(doc.blocks)}</div>`,
+          bodyHtml: `<div style="display:flex; flex-direction:column; gap:10px;">${renderRawPdfBarHtml(doc)}${renderRawBlocksHtml(doc.blocks)}</div>`,
           buttons: [{ label: "Schließen", variant: "btn-primary" }]
         });
+        initSkeletonImages(modalBodyEl);
       }
 
       // Navigation Rendering
@@ -2594,16 +2865,81 @@
       // ============================================================
       // VIEW 2: LERNEN (LERNZETTEL + ORIGINAL-ARBEITSBLÄTTER)
       // ============================================================
+      function renderRawPdfBarHtml(doc) {
+        if (!doc) return "";
+        const imgLabel = doc.extractedImageCount > 0 ? ` · ${doc.extractedImageCount} ${doc.extractedImageCount === 1 ? "Abbildung" : "Abbildungen"}` : "";
+        return `
+          <div class="raw-doc-toolbar">
+            <span class="raw-doc-meta">${doc.wordCount} Wörter${imgLabel}</span>
+            ${doc.pdfUrl ? `
+              <a class="btn btn-sm raw-pdf-link" href="${esc(doc.pdfUrl)}" target="_blank" rel="noopener">
+                ${ICONS.pdf}
+                <span>Original-PDF</span>
+                ${ICONS.external}
+              </a>
+            ` : ""}
+          </div>
+        `;
+      }
+
+      function renderRawImageHtml(img) {
+        if (!img || !img.src) return "";
+        const w = Number(img.width) || 0;
+        const h = Number(img.height) || 0;
+        const capW = w > 0 ? Math.min(w, 520) : 440;
+        const aspectStyle = w > 0 && h > 0 ? `aspect-ratio:${w} / ${h};` : "";
+        const alt = img.alt || "Abbildung aus Arbeitsblatt";
+        return `
+          <button
+            type="button"
+            class="raw-img-btn"
+            style="width:100%; max-width:${capW}px;"
+            data-lightbox-src="${esc(img.src)}"
+            data-lightbox-alt="${esc(alt)}"
+            data-lightbox-w="${w}"
+            data-lightbox-h="${h}"
+            aria-label="${esc(alt)} vergrößern"
+          >
+            <div class="img-skeleton raw-doc-img" style="${aspectStyle}">
+              <img src="${esc(img.src)}" alt="${esc(alt)}" loading="lazy" decoding="async">
+              <div class="img-fallback" aria-hidden="true"><span>Bild nicht verfügbar</span></div>
+            </div>
+            <span class="raw-img-zoom-hint" aria-hidden="true">${ICONS.zoom}</span>
+          </button>
+        `;
+      }
+
       function renderRawBlocksHtml(blocks) {
-        return (blocks || []).map(b => {
-          if (b.type === "heading") return `<h4>${esc(b.text)}</h4>`;
-          if (b.type === "paragraph") return `<p>${esc(b.text)}</p>`;
-          if (b.type === "list") {
+        const list = blocks || [];
+        const parts = [];
+        for (let i = 0; i < list.length; i++) {
+          const b = list[i];
+          if (b.type === "heading") {
+            parts.push(`<h4>${esc(b.text)}</h4>`);
+          } else if (b.type === "paragraph") {
+            parts.push(`<p>${esc(b.text)}</p>`);
+          } else if (b.type === "list") {
             const tag = b.ordered ? "ol" : "ul";
-            return `<${tag} class="study-bullets">${(b.items || []).map(it => `<li>${esc(it)}</li>`).join("")}</${tag}>`;
-          }
-          if (b.type === "table") {
-            return `
+            parts.push(`<${tag} class="study-bullets">${(b.items || []).map(it => `<li>${esc(it)}</li>`).join("")}</${tag}>`);
+          } else if (b.type === "item-list") {
+            parts.push(`
+              <ul class="raw-item-list">
+                ${(b.items || []).map(it => `
+                  <li class="raw-item-entry">
+                    ${it.text ? `<div class="raw-item-text">${esc(it.text)}</div>` : ""}
+                    ${it.images && it.images.length ? `<div class="raw-img-row">${it.images.map(renderRawImageHtml).join("")}</div>` : ""}
+                  </li>
+                `).join("")}
+              </ul>
+            `);
+          } else if (b.type === "image") {
+            const group = [b];
+            while (i + 1 < list.length && list[i + 1].type === "image") {
+              group.push(list[++i]);
+            }
+            parts.push(`<div class="raw-img-row">${group.map(renderRawImageHtml).join("")}</div>`);
+          } else if (b.type === "table") {
+            parts.push(`
               <div class="table-wrap">
                 <table class="data-table">
                   ${b.headers && b.headers.length ? `<thead><tr>${b.headers.map(h => `<th>${esc(h)}</th>`).join("")}</tr></thead>` : ""}
@@ -2612,10 +2948,10 @@
                   </tbody>
                 </table>
               </div>
-            `;
+            `);
           }
-          return "";
-        }).join("");
+        }
+        return parts.join("");
       }
 
       function renderStudy(main) {
@@ -2727,11 +3063,11 @@
                   <button type="button" class="raw-doc-toggle" data-raw-toggle="${esc(doc.id)}" aria-expanded="${isOpen ? "true" : "false"}">
                     <div>
                       <div>${esc(doc.title)}</div>
-                      <div style="font-size:0.78rem; color:var(--text-dim); font-weight:400; margin-top:2px;">${doc.wordCount} Wörter · ${esc(doc.fileType.toUpperCase())}</div>
+                      <div style="font-size:0.78rem; color:var(--text-dim); font-weight:400; margin-top:2px;">${doc.wordCount} Wörter${doc.extractedImageCount > 0 ? ` · ${doc.extractedImageCount} Abb.` : ""} · PDF</div>
                     </div>
                     <span style="transform:${isOpen ? "rotate(180deg)" : "none"}; transition:transform 160ms ease; color:var(--text-muted);">${ICONS.chevron}</span>
                   </button>
-                  ${isOpen ? `<div class="raw-doc-content">${renderRawBlocksHtml(doc.blocks)}</div>` : ""}
+                  ${isOpen ? `<div class="raw-doc-content">${renderRawPdfBarHtml(doc)}${renderRawBlocksHtml(doc.blocks)}</div>` : ""}
                 </article>
               `;
             }).join("")}

@@ -26,8 +26,8 @@ window.BS03_RESOURCES = {
   "stats": {
     "totalDocuments": 16,
     "totalWords": 8031,
-    "totalBlocks": 329,
-    "totalExtractedImages": 52,
+    "totalBlocks": 361,
+    "totalExtractedImages": 33,
     "byTopic": {
       "fisch": 7,
       "fleisch": 2,
@@ -47,6 +47,7 @@ window.BS03_RESOURCES = {
       "topic": "fisch",
       "sourceFile": "Arbeitsblatt 1 Lachs Zubereitung_969cbf7873d9541918fac7460a606cf9.docx",
       "fileType": "docx",
+      "pdfUrl": "assets/pdfs/arbeitsblatt-1-lachs-zubereitung.pdf",
       "wordCount": 428,
       "extractedImageCount": 1,
       "warnings": [],
@@ -69,6 +70,13 @@ window.BS03_RESOURCES = {
           "text": "Ein wichtiger Unterschied besteht zwischen Räucherlachs und Graved Lachs. Räucherlachs wird zunächst gesalzen und anschließend kalt oder heiß geräuchert. Dadurch erhält er seinen typischen Rauchgeschmack und eine feste Konsistenz. Graved Lachs hingegen wird mit einer Mischung aus Salz, Zucker und Dill gebeizt. Er wird nicht geräuchert und besitzt deshalb einen frisch-würzigen Geschmack sowie eine weichere Konsistenz."
         },
         {
+          "type": "image",
+          "src": "assets/resource-images/arbeitsblatt-1-lachs-zubereitung/img-01.jpg",
+          "width": 432,
+          "height": 276,
+          "alt": "Abbildung 1 – Arbeitsblatt 1 Lachs Zubereitung"
+        },
+        {
           "type": "paragraph",
           "text": "In der Küche lassen sich mit Lachs zahlreiche klassische Gerichte herstellen. Gebratenes Lachsfilet wird häufig mit Blattspinat, Reis oder Kartoffeln serviert und passt gut zu Weißweinsauce, Dillsauce oder Zitronenbutter. Gegrillter Lachs harmoniert mit Grillgemüse, Ofenkartoffeln und Kräuterbutter. Pochierter Lachs wird oft mit Gemüse, Salzkartoffeln und einer Sauce Hollandaise angeboten. Räucherlachs findet man häufig auf Rösti, Toast oder in Salaten und wird gerne mit Meerrettichsahne oder Senf-Dill-Sauce kombiniert. Graved Lachs wird klassisch mit Schwarzbrot oder Kartoffelpuffern serviert. Auch Nudelgerichte mit Lachs und Dill-Sahnesauce oder Lachs im Blätterteig gehören zu den bekannten Zubereitungen."
         },
@@ -89,6 +97,7 @@ window.BS03_RESOURCES = {
       "topic": "fisch",
       "sourceFile": "Arbeitsblatt 2 Lachs Hygiene_98ccd42d404548275e0fdcefe4f49107.docx",
       "fileType": "docx",
+      "pdfUrl": "assets/pdfs/arbeitsblatt-2-lachs-hygiene.pdf",
       "wordCount": 336,
       "extractedImageCount": 1,
       "warnings": [],
@@ -105,6 +114,13 @@ window.BS03_RESOURCES = {
         {
           "type": "paragraph",
           "text": "Die Beurteilung der Frische ist bei Fisch besonders wichtig. Frische ganze Fische besitzen klare, glänzende Augen, kräftig rote und feuchte Kiemen sowie eine glänzende Haut. Die Schuppen sitzen fest und das Fleisch fühlt sich elastisch an. Drückt man mit dem Finger darauf, verschwindet die entstandene Delle sofort wieder. Auch der Geruch gibt wichtige Hinweise. Frischer Fisch riecht angenehm nach Meer oder Algen und nicht stark fischig."
+        },
+        {
+          "type": "image",
+          "src": "assets/resource-images/arbeitsblatt-2-lachs-hygiene/img-01.jpg",
+          "width": 535,
+          "height": 301,
+          "alt": "Abbildung 1 – Arbeitsblatt 2 Lachs Hygiene"
         },
         {
           "type": "paragraph",
@@ -131,6 +147,7 @@ window.BS03_RESOURCES = {
       "topic": "fisch",
       "sourceFile": "Arbeitsblatt 3 Lachs Klassifizierung_9c7d71da78c3eae7a0a362ae8dceb10c.docx",
       "fileType": "docx",
+      "pdfUrl": "assets/pdfs/arbeitsblatt-3-lachs-klassifizierung.pdf",
       "wordCount": 247,
       "extractedImageCount": 1,
       "warnings": [],
@@ -157,6 +174,13 @@ window.BS03_RESOURCES = {
           "text": "Besonders eng verwandt ist der Lachs mit Forellen und Saiblingen. Vor allem die Meerforelle ähnelt dem Atlantischen Lachs sowohl im Aussehen als auch in ihrer Lebensweise."
         },
         {
+          "type": "image",
+          "src": "assets/resource-images/arbeitsblatt-3-lachs-klassifizierung/img-01.png",
+          "width": 626,
+          "height": 422,
+          "alt": "Abbildung 1 – Arbeitsblatt 3 Lachs Klassifizierung"
+        },
+        {
           "type": "paragraph",
           "text": "Früher war Lachs ein typischer Edelfisch und galt als Luxusprodukt. Heute wird Lachs weltweit in großen Mengen gezüchtet und ist ganzjährig verfügbar. Deshalb ist er kein exklusiver Luxusfisch mehr. Aufgrund seines feinen Geschmacks, seiner guten Fleischqualität und seiner vielseitigen Verwendbarkeit zählt er jedoch weiterhin zu den hochwertigen Speisefischen."
         },
@@ -173,6 +197,7 @@ window.BS03_RESOURCES = {
       "topic": "fisch",
       "sourceFile": "Arbeitsblatt 4 Lachs und Ernährung_93d2c69aef4970bcb022ae48bc127417.docx",
       "fileType": "docx",
+      "pdfUrl": "assets/pdfs/arbeitsblatt-4-lachs-und-ernaehrung.pdf",
       "wordCount": 203,
       "extractedImageCount": 1,
       "warnings": [],
@@ -195,6 +220,13 @@ window.BS03_RESOURCES = {
           "text": "Lachs gehört zu den ernährungsphysiologisch wertvollsten Speisefischen. Er liefert hochwertiges Eiweiß und enthält alle wichtigen Aminosäuren, die der menschliche Körper benötigt. Außerdem ist Lachs reich an Omega-3-Fettsäuren, welche die Funktion von Herz, Gehirn und Nervensystem unterstützen. Zusätzlich enthält Lachs nennenswerte Mengen an Vitamin D, Vitamin B12, Jod und Selen. Aufgrund seines Fettgehalts von etwa 10 bis 15 Prozent zählt er zwar zu den fettreichen Fischen, dieses Fett gilt jedoch als besonders wertvoll für die Ernährung."
         },
         {
+          "type": "image",
+          "src": "assets/resource-images/arbeitsblatt-4-lachs-und-ernaehrung/img-01.png",
+          "width": 543,
+          "height": 687,
+          "alt": "Abbildung 1 – Arbeitsblatt 4 Lachs und Ernährung"
+        },
+        {
           "type": "paragraph",
           "text": "In Zusammenhang mit Fisch wird häufig über Mikroplastik diskutiert. Tatsächlich können sowohl Wild- als auch Zuchtlachse Mikroplastik aufnehmen. Die größten Mengen befinden sich jedoch meist im Verdauungstrakt und nicht im verzehrten Muskelfleisch. Nach dem heutigen Stand der Wissenschaft werden die gesundheitlichen Vorteile des Fischverzehrs höher bewertet als die bislang bekannten Risiken durch Mikroplastik."
         }
@@ -207,6 +239,7 @@ window.BS03_RESOURCES = {
       "topic": "fisch",
       "sourceFile": "Arbeitsblatt 5 Lachs vs. Zander_439622467a2a31fa85329d1e5524d5d6.docx",
       "fileType": "docx",
+      "pdfUrl": "assets/pdfs/arbeitsblatt-5-lachs-vs-zander.pdf",
       "wordCount": 233,
       "extractedImageCount": 2,
       "warnings": [],
@@ -225,8 +258,22 @@ window.BS03_RESOURCES = {
           "text": "Im ersten Warenkorb sind sowohl Lachs als auch Zander (optional für die Herstellung einer Farce) enthalten. Beides sind beliebte Speisefische, unterscheiden sich jedoch deutlich voneinander. Der Lachs gehört zur Familie der Lachsfische, während der Zander zu den Barschartigen zählt. Optisch fällt beim Lachs vor allem das rosa bis orangefarbene Fleisch auf. Der Zander besitzt dagegen weißes Fleisch und einen länglichen Körper mit zwei getrennten Rückenflossen."
         },
         {
+          "type": "image",
+          "src": "assets/resource-images/arbeitsblatt-5-lachs-vs-zander/img-01.png",
+          "width": 451,
+          "height": 312,
+          "alt": "Abbildung 1 – Arbeitsblatt 5 Lachs vs. Zander"
+        },
+        {
           "type": "paragraph",
           "text": "Beide Arten sind Raubfische, ihre Nahrung unterscheidet sich jedoch je nach Lebensraum. Während der Lachs im Meer vor allem Fische und Krebstiere frisst, ernährt sich der Zander in Seen und Flüssen von kleineren Fischen, Krebsen und Insektenlarven."
+        },
+        {
+          "type": "image",
+          "src": "assets/resource-images/arbeitsblatt-5-lachs-vs-zander/img-02.png",
+          "width": 401,
+          "height": 186,
+          "alt": "Abbildung 2 – Arbeitsblatt 5 Lachs vs. Zander"
         },
         {
           "type": "paragraph",
@@ -245,6 +292,7 @@ window.BS03_RESOURCES = {
       "topic": "fisch",
       "sourceFile": "Arbeitsblatt 6 Lachs Wildfang und Aquakultur_643f29eddd791b43b99e9e9b9b961da6.docx",
       "fileType": "docx",
+      "pdfUrl": "assets/pdfs/arbeitsblatt-6-lachs-wildfang-und-aquakultur.pdf",
       "wordCount": 308,
       "extractedImageCount": 1,
       "warnings": [],
@@ -267,6 +315,13 @@ window.BS03_RESOURCES = {
           "text": "Aquakulturen stehen jedoch auch in der Kritik. Hohe Besatzdichten können Krankheiten und Parasiten begünstigen. Außerdem können Futterreste und Ausscheidungen die Gewässer belasten. Entkommene Zuchtfische können sich auf Wildbestände auswirken. Besonders bei einigen Lachszuchten vor der Küste Chiles werden Umweltbelastungen, Parasitenbefall durch Lachsläuse sowie der Einsatz von Medikamenten diskutiert."
         },
         {
+          "type": "image",
+          "src": "assets/resource-images/arbeitsblatt-6-lachs-wildfang-und-aquakultur/img-01.jpg",
+          "width": 600,
+          "height": 450,
+          "alt": "Abbildung 1 – Arbeitsblatt 6 Lachs Wildfang und Aquakultur"
+        },
+        {
           "type": "paragraph",
           "text": "Nachhaltige Aquakulturen versuchen diese Probleme zu minimieren. Sie achten auf eine gute Wasserqualität, angemessene Besatzdichten, verantwortungsvoll produzierte Futtermittel und eine sorgfältige Gesundheitsüberwachung der Tiere. Nicht nachhaltige Anlagen weisen dagegen oft hohe Besatzdichten, mangelnde Umweltkontrollen und einen erhöhten Medikamenteneinsatz auf."
         },
@@ -287,8 +342,9 @@ window.BS03_RESOURCES = {
       "topic": "fisch",
       "sourceFile": "Scholle_86f9b44a24b94eba7c510c8effd17211.pdf",
       "fileType": "pdf",
+      "pdfUrl": "assets/pdfs/scholle.pdf",
       "wordCount": 913,
-      "extractedImageCount": 9,
+      "extractedImageCount": 4,
       "warnings": [],
       "blocks": [
         {
@@ -329,7 +385,29 @@ window.BS03_RESOURCES = {
         },
         {
           "type": "paragraph",
-          "text": "Die Scholle besitzt einen flachen, ovalen Körper. Typisch für sie ist die braun bis graubraune Oberseite mit auffälligen rötlich-orangefarbenen Punkten. Diese Punkte sind das wichtigste Erkennungsmerkmal und haben ihr den Namen Goldbutt eingebracht. Die Unterseite, die auf dem Meeresboden liegt, ist weiß gefärbt. Wie bei vielen Plattfischen liegen beide Augen auf einer Körperseite. Bei der Scholle befinden sich die Augen auf der rechten Körperseite. Für Köchinnen und Köche ist es wichtig, die Scholle von anderen Plattfischen unterscheiden zu können. Die Flunder ähnelt der Scholle sehr stark, besitzt jedoch keine roten Punkte auf der Oberseite. Ihr Fleisch gilt als etwas weniger fein. Der Heilbutt ist deutlich größer und fettreicher als die Scholle. Sein Fleisch ist dicker und wird meist als Filet oder Steak verkauft. Die Seezunge (Bild unten links) gilt als besonders edler Speisefisch. Sie hat einen länglicheren Körper und ein sehr feines, festes Fleisch. Die Rotzunge wird oft als günstigere Alternative zur Seezunge verwendet. Ihr Fleisch ist etwas weicher, aber ebenfalls sehr schmackhaft. Der Steinbutt besitzt einen rundlicheren Körper mit knöchernen Höckern auf der Oberseite. Sein Fleisch ist besonders fest, aromatisch und in der gehobenen Gastronomie sehr beliebt. Auch bei der Verarbeitung gibt es Unterschiede. Bei Scholle und Rotzunge wird die dunkle Haut in der Regel vom Kopf zum Schwanz abgezogen. Bei der Seezunge erfolgt das Abziehen der Haut dagegen vom Schwanz zum Kopf."
+          "text": "Die Scholle besitzt einen flachen, ovalen Körper. Typisch für sie ist die braun"
+        },
+        {
+          "type": "image",
+          "src": "assets/resource-images/scholle/page-01-img-01.png",
+          "width": 266,
+          "height": 246,
+          "alt": "Abbildung 1 – Scholle"
+        },
+        {
+          "type": "paragraph",
+          "text": "bis graubraune Oberseite mit auffälligen rötlich-orangefarbenen Punkten. Diese Punkte sind das wichtigste Erkennungsmerkmal und haben ihr den Namen Goldbutt eingebracht. Die Unterseite, die auf dem Meeresboden liegt, ist weiß gefärbt. Wie bei vielen Plattfischen liegen beide Augen auf einer Körperseite. Bei der Scholle befinden sich die Augen auf der rechten Körperseite. Für Köchinnen und Köche ist es wichtig, die Scholle von anderen Plattfischen unterscheiden zu können. Die Flunder ähnelt der Scholle sehr stark, besitzt jedoch keine roten Punkte auf der Oberseite. Ihr Fleisch gilt als etwas weniger fein. Der Heilbutt ist deutlich größer und fettreicher als die Scholle. Sein Fleisch ist dicker und wird meist als Filet oder Steak verkauft. Die Seezunge (Bild unten links) gilt als besonders edler Speisefisch. Sie hat einen länglicheren Körper und ein sehr feines, festes Fleisch. Die Rotzunge wird oft als günstigere Alternative zur Seezunge verwendet. Ihr Fleisch ist etwas weicher, aber ebenfalls sehr schmackhaft. Der Steinbutt besitzt einen rundlicheren Körper mit knöchernen Höckern auf der Oberseite. Sein Fleisch ist besonders fest, aromatisch und in der gehobenen Gastronomie sehr beliebt. Auch bei der Verarbeitung gibt es Unterschiede. Bei Scholle und Rotzunge"
+        },
+        {
+          "type": "image",
+          "src": "assets/resource-images/scholle/page-01-img-02.png",
+          "width": 398,
+          "height": 168,
+          "alt": "Abbildung 2 – Scholle"
+        },
+        {
+          "type": "paragraph",
+          "text": "wird die dunkle Haut in der Regel vom Kopf zum Schwanz abgezogen. Bei der Seezunge erfolgt das Abziehen der Haut dagegen vom Schwanz zum Kopf."
         },
         {
           "type": "heading",
@@ -354,7 +432,29 @@ window.BS03_RESOURCES = {
         },
         {
           "type": "paragraph",
-          "text": "und fein im Geschmack. Aufgrund des geringen Fettgehalts enthält sie weniger Omega-3-Fettsäuren als fettreiche Fische wie Lachs, Hering oder Makrele, gilt aber dennoch als wertvoller Bestandteil einer ausgewogenen Ernährung. In der Küche ist die Scholle sehr vielseitig einsetzbar. Besonders beliebt ist die klassische gebratene Scholle, die lediglich gewürzt, mehliert und anschließend in Butter oder Butterschmalz gebraten wird. Eine bekannte norddeutsche Spezialität ist die Scholle Finkenwerder Art. Dabei wird die gebratene Scholle mit ausgelassenem Speck, gebratenen Zwiebeln und Petersilie serviert. Bei der Scholle Büsumer Art werden Nordseekrabben als Garnitur verwendet, während die Husumer Art sowohl Krabben als auch Speck kombiniert. Auch die französische Küche kennt klassische Schollengerichte. Bei der Scholle Müllerin Art werden die mehlierten Filets gebraten und mit brauner Butter, Zitronensaft und Petersilie serviert. Die Scholle Pariser Art erhält eine feine Eihülle, indem die Filets vor dem Braten durch verquirltes Ei gezogen werden. Für die Zubereitung nach Orly werden die Filets durch einen Bierteig gezogen, anschließend frittiert und mit Tomatensoße serviert. Neben diesen Klassikern eignen sich Schollenfilets auch zum Pochieren, Dünsten oder Backen. Häufig werden sie zu Schollenröllchen verarbeitet, mit Fisch- oder Lachsfarce gefüllt und anschließend in Fischfond oder Weißwein schonend gegart. Ebenso können sie gratiniert, in Weißweinsauce serviert oder mit Kräutern und Gemüse im Ofen gegart werden."
+          "text": "und fein im Geschmack. Aufgrund des geringen Fettgehalts enthält sie weniger Omega-3-Fettsäuren als fettreiche Fische wie Lachs, Hering oder Makrele, gilt aber dennoch als wertvoller Bestandteil einer ausgewogenen Ernährung."
+        },
+        {
+          "type": "image",
+          "src": "assets/resource-images/scholle/page-02-img-03.png",
+          "width": 393,
+          "height": 227,
+          "alt": "Abbildung 3 – Scholle"
+        },
+        {
+          "type": "paragraph",
+          "text": "In der Küche ist die Scholle sehr vielseitig einsetzbar. Besonders beliebt ist die klassische gebratene Scholle, die lediglich gewürzt, mehliert und anschließend in Butter oder Butterschmalz gebraten wird. Eine bekannte norddeutsche Spezialität ist die Scholle Finkenwerder Art. Dabei wird die gebratene Scholle mit ausgelassenem Speck, gebratenen Zwiebeln und Petersilie serviert. Bei der Scholle Büsumer Art werden Nordseekrabben als Garnitur verwendet, während die Husumer Art sowohl Krabben als auch Speck kombiniert. Auch die französische Küche kennt klassische Schollengerichte. Bei der Scholle Müllerin Art werden die mehlierten Filets gebraten und mit brauner Butter, Zitronensaft und Petersilie serviert. Die Scholle Pariser Art erhält eine feine Eihülle, indem die Filets vor dem Braten durch verquirltes Ei gezogen werden. Für die Zubereitung nach Orly werden die Filets durch einen"
+        },
+        {
+          "type": "image",
+          "src": "assets/resource-images/scholle/page-02-img-04.png",
+          "width": 729,
+          "height": 731,
+          "alt": "Abbildung 4 – Scholle"
+        },
+        {
+          "type": "paragraph",
+          "text": "Bierteig gezogen, anschließend frittiert und mit Tomatensoße serviert. Neben diesen Klassikern eignen sich Schollenfilets auch zum Pochieren, Dünsten oder Backen. Häufig werden sie zu Schollenröllchen verarbeitet, mit Fisch- oder Lachsfarce gefüllt und anschließend in Fischfond oder Weißwein schonend gegart. Ebenso können sie gratiniert, in Weißweinsauce serviert oder mit Kräutern und Gemüse im Ofen gegart werden."
         },
         {
           "type": "heading",
@@ -374,8 +474,9 @@ window.BS03_RESOURCES = {
       "topic": "fleisch",
       "sourceFile": "Arbeitsblatt SCHWEINenacken_f8ecc5eaada15422a6feb5586bd57999.pdf",
       "fileType": "pdf",
+      "pdfUrl": "assets/pdfs/arbeitsblatt-schweinenacken.pdf",
       "wordCount": 904,
-      "extractedImageCount": 18,
+      "extractedImageCount": 8,
       "warnings": [],
       "blocks": [
         {
@@ -396,7 +497,29 @@ window.BS03_RESOURCES = {
         },
         {
           "type": "paragraph",
-          "text": "Der Schweinenacken, auch Kamm genannt, stammt aus dem vorderen Rückenbereich des Schweins zwischen Kopf und Rücken. Dieses Teilstück ist kräftig durchwachsen und besitzt feine Fettadern sowie einen höheren Anteil an Bindegewebe. Diese Struktur entsteht, weil die Muskulatur in diesem Bereich bei der Bewegung des Tieres stark beansprucht wird. Das eingelagerte Fett sorgt beim Garen für Saftigkeit und Geschmack, während sich das Bindegewebe bei längeren Garzeiten in Gelatine umwandelt und das Fleisch besonders zart macht. Dadurch eignet sich der Schweinenacken hervorragend für Schmorgerichte, Braten und Grillgerichte. Ein klassischer Schweinebraten aus dem Nacken bleibt durch den hohen Fettanteil besonders saftig. Er wird meist im Ofen gebraten und passt gut zu Kartoffelklößen, Rotkohl oder Rahmwirsing. Als Begleitung eignen sich kräftige Soßen wie eine Malzbiersoße oder eine fruchtige Apfel-Kümmelsoße. Werden Nackenknochen mitgeröstet, können diese direkt zur Herstellung einer aromatischen Bratensoße verwendet werden. Aus gepökeltem und leicht geräuchertem Schweinenacken entsteht Kasslernacken. Er wird häufig gekocht oder geschmort serviert und gilt als klassischer Begleiter zu Grünkohl mit Salzkartoffeln oder Bratkartoffeln. Durch das Pökeln erhält das Fleisch sein typisches Aroma und bleibt besonders saftig. Für die amerikanische Barbecue-Küche wird Schweinenacken gerne zu Pulled Pork verarbeitet. Hierfür wird das Fleisch über viele Stunden bei niedriger Temperatur gegart, bis sich die Muskelfasern leicht auseinanderzupfen lassen. Typische Beilagen sind Coleslaw (Krautsalat), Maiskolben, Kartoffel-Wedges oder Burger Buns. Besonders beliebt sind im Sommer Nackensteaks vom Grill. Sie werden häufig mit Gewürz-, Kräuter- , Paprika- oder Biermarinaden verfeinert und aufgrund ihres Fettgehalts besonders saftig. Dazu passen Krautsalat, Kartoffelsalat, Ofenkartoffeln oder gegrilltes Gemüse."
+          "text": "Der Schweinenacken, auch Kamm genannt, stammt"
+        },
+        {
+          "type": "image",
+          "src": "assets/resource-images/arbeitsblatt-schweinenacken/page-01-img-01.png",
+          "width": 883,
+          "height": 442,
+          "alt": "Abbildung 1 – Arbeitsblatt Schweinenacken"
+        },
+        {
+          "type": "paragraph",
+          "text": "aus dem vorderen Rückenbereich des Schweins zwischen Kopf und Rücken. Dieses Teilstück ist kräftig durchwachsen und besitzt feine Fettadern sowie einen höheren Anteil an Bindegewebe. Diese Struktur entsteht, weil die Muskulatur in diesem Bereich bei der Bewegung des Tieres stark beansprucht wird. Das eingelagerte Fett sorgt beim Garen für Saftigkeit und Geschmack, während sich das Bindegewebe bei längeren Garzeiten in Gelatine umwandelt und das Fleisch besonders zart macht. Dadurch eignet sich der Schweinenacken hervorragend für Schmorgerichte, Braten und Grillgerichte. Ein klassischer Schweinebraten aus dem Nacken bleibt durch den hohen Fettanteil besonders saftig. Er wird meist im Ofen gebraten und passt gut zu Kartoffelklößen, Rotkohl oder Rahmwirsing. Als Begleitung eignen sich kräftige Soßen wie eine Malzbiersoße oder eine fruchtige Apfel-Kümmelsoße. Werden Nackenknochen mitgeröstet, können diese direkt zur Herstellung einer aromatischen Bratensoße verwendet werden."
+        },
+        {
+          "type": "image",
+          "src": "assets/resource-images/arbeitsblatt-schweinenacken/page-01-img-02.png",
+          "width": 367,
+          "height": 218,
+          "alt": "Abbildung 2 – Arbeitsblatt Schweinenacken"
+        },
+        {
+          "type": "paragraph",
+          "text": "Aus gepökeltem und leicht geräuchertem Schweinenacken entsteht Kasslernacken. Er wird häufig gekocht oder geschmort serviert und gilt als klassischer Begleiter zu Grünkohl mit Salzkartoffeln oder Bratkartoffeln. Durch das Pökeln erhält das Fleisch sein typisches Aroma und bleibt besonders saftig. Für die amerikanische Barbecue-Küche wird Schweinenacken gerne zu Pulled Pork verarbeitet. Hierfür wird das Fleisch über viele Stunden bei niedriger Temperatur gegart, bis sich die Muskelfasern leicht auseinanderzupfen lassen. Typische Beilagen sind Coleslaw (Krautsalat), Maiskolben, Kartoffel-Wedges oder Burger Buns. Besonders beliebt sind im Sommer Nackensteaks vom Grill. Sie werden häufig mit Gewürz-, Kräuter- , Paprika- oder Biermarinaden verfeinert und aufgrund ihres Fettgehalts besonders saftig. Dazu passen Krautsalat, Kartoffelsalat, Ofenkartoffeln oder gegrilltes Gemüse."
         },
         {
           "type": "paragraph",
@@ -495,6 +618,48 @@ window.BS03_RESOURCES = {
         {
           "type": "paragraph",
           "text": "Gericht Bezeichnung Gericht Bezeichnung"
+        },
+        {
+          "type": "image",
+          "src": "assets/resource-images/arbeitsblatt-schweinenacken/page-03-img-03.png",
+          "width": 302,
+          "height": 200,
+          "alt": "Abbildung 3 – Arbeitsblatt Schweinenacken"
+        },
+        {
+          "type": "image",
+          "src": "assets/resource-images/arbeitsblatt-schweinenacken/page-03-img-04.png",
+          "width": 225,
+          "height": 144,
+          "alt": "Abbildung 4 – Arbeitsblatt Schweinenacken"
+        },
+        {
+          "type": "image",
+          "src": "assets/resource-images/arbeitsblatt-schweinenacken/page-03-img-05.png",
+          "width": 300,
+          "height": 168,
+          "alt": "Abbildung 5 – Arbeitsblatt Schweinenacken"
+        },
+        {
+          "type": "image",
+          "src": "assets/resource-images/arbeitsblatt-schweinenacken/page-03-img-06.png",
+          "width": 302,
+          "height": 230,
+          "alt": "Abbildung 6 – Arbeitsblatt Schweinenacken"
+        },
+        {
+          "type": "image",
+          "src": "assets/resource-images/arbeitsblatt-schweinenacken/page-03-img-07.png",
+          "width": 302,
+          "height": 228,
+          "alt": "Abbildung 7 – Arbeitsblatt Schweinenacken"
+        },
+        {
+          "type": "image",
+          "src": "assets/resource-images/arbeitsblatt-schweinenacken/page-03-img-08.png",
+          "width": 223,
+          "height": 167,
+          "alt": "Abbildung 8 – Arbeitsblatt Schweinenacken"
         }
       ],
       "searchText": "arbeitsblatt schweinenacken lf 2.7 warenkorb 2: schwein/nacken 3. block datum name köch:innen im zweiten warenkorb geht es um die verarbeitung von schweinenacken, dieses arbeitsblatt liefert einige anregungen zum thema schweinefleisch und verarbeitungsideen zum schweinenacken. aufgabe: finde mit hilfe des folgenden informationstextes fünf unterschiedliche möglichkeiten einen schweinenacken zu verarbeiten bzw. zu zubereiten. suche auch nach passenden beilagen. 1. 2. 3. 4. 5. der nacken des schweins der schweinenacken, auch kamm genannt, stammt aus dem vorderen rückenbereich des schweins zwischen kopf und rücken. dieses teilstück ist kräftig durchwachsen und besitzt feine fettadern sowie einen höheren anteil an bindegewebe. diese struktur entsteht, weil die muskulatur in diesem bereich bei der bewegung des tieres stark beansprucht wird. das eingelagerte fett sorgt beim garen für saftigkeit und geschmack, während sich das bindegewebe bei längeren garzeiten in gelatine umwandelt und das fleisch besonders zart macht. dadurch eignet sich der schweinenacken hervorragend für schmorgerichte, braten und grillgerichte. ein klassischer schweinebraten aus dem nacken bleibt durch den hohen fettanteil besonders saftig. er wird meist im ofen gebraten und passt gut zu kartoffelklößen, rotkohl oder rahmwirsing. als begleitung eignen sich kräftige soßen wie eine malzbiersoße oder eine fruchtige apfel-kümmelsoße. werden nackenknochen mitgeröstet, können diese direkt zur herstellung einer aromatischen bratensoße verwendet werden. aus gepökeltem und leicht geräuchertem schweinenacken entsteht kasslernacken. er wird häufig gekocht oder geschmort serviert und gilt als klassischer begleiter zu grünkohl mit salzkartoffeln oder bratkartoffeln. durch das pökeln erhält das fleisch sein typisches aroma und bleibt besonders saftig. für die amerikanische barbecue-küche wird schweinenacken gerne zu pulled pork verarbeitet. hierfür wird das fleisch über viele stunden bei niedriger temperatur gegart, bis sich die muskelfasern leicht auseinanderzupfen lassen. typische beilagen sind coleslaw (krautsalat), maiskolben, kartoffel-wedges oder burger buns. besonders beliebt sind im sommer nackensteaks vom grill. sie werden häufig mit gewürz-, kräuter- , paprika- oder biermarinaden verfeinert und aufgrund ihres fettgehalts besonders saftig. dazu passen krautsalat, kartoffelsalat, ofenkartoffeln oder gegrilltes gemüse. lf 2.7 warenkorb 1: rumpsteak 3. block datum name köch:innen wer den nacken nicht im ganzen oder als steak verarbeiten möchte, kann ihn auch würfeln und daraus ein gulasch oder ragout herstellen. die fleischwürfel werden kräftig angebraten und anschließend langsam geschmort, bis sie weich und aromatisch sind. als beilagen eignen sich kartoffeln, spätzle, reis oder knödel. außerdem lässt sich aus schweinenacken sehr gut sauerfleisch herstellen. dazu wird das gegarte fleisch in eine würzige essig-gewürz-marinade eingelegt und nach dem erkalten in gelee serviert. traditionell wird sauerfleisch mit bratkartoffeln, remouladensoße und gewürzgurken angeboten. für die herstellung von schnitzeln eignet sich schweinenacken dagegen weniger gut. klassische schnitzel werden aus teilstücken wie oberschale oder unterschale geschnitten, die mager sind und eine feine faserstruktur besitzen. der schweinenacken enthält deutlich mehr fett und bindegewebe. dadurch erhält das fleisch beim kurzen braten nicht die typische zarte schnitzelstruktur, sondern wirkt gröber und schwerer. seine besonderen eigenschaften kommen daher bei längeren garverfahren, als braten, schmorgericht oder grillsteak deutlich besser zur geltung. schweinefleisch generell der fettgehalt von schweinefleisch variiert je nach teilstück deutlich: während schweinefilet zu den magersten fleischstücken gehört, enthalten nacken, bauch oder haxe deutlich mehr fett. steckbrief schwein alter: 6 – 10 monate spanferkel: nicht älter als 6 wochen kennzeichen: - mittel- hellrote farbe (nicht blass u. wässrig  „pse“- fleischfehler) mild-aromatisch sehr preisgünstig aufgabe: notieren sie die passenden garverfahren für die teilstücke des schweins. stückbezeichnung garverfahren verwendung (im ganzen oder in teilen) allgemein 1. keule (auch schinken) schinken, schnitzel 2. filet medaillons, filet 3. rücken (auch kotelett) koteletts, lachsschinken 4. nacken (auch kamm) halskoteletts, pökelkamm 5. schulter / bug ragout, farcen 6. haxe eisbein, grillhaxe lf 2.7 warenkorb 1: rumpsteak 3. block datum name köch:innen zu den hochwertigsten teilstücken des schweins zählt das schweinefilet. daraus werden häufig schweinemedaillons geschnitten, die kurz gebraten und anschließend mit rahmsoßen, pilzsoßen oder pfeffersoßen serviert werden. typische beilagen sind kroketten, spätzle, kartoffelgratin oder marktgemüse. ein traditionelles gericht der deutschen küche ist das eisbein. dabei handelt es sich um die gepökelte und gekochte vorder- oder hinterhaxe. klassisch wird es mit sauerkraut, kartoffelpüree oder erbsenpüree serviert. besonders in norddeutschland gehört das gericht zu den bekannten regionalen spezialitäten. aus der süddeutschen und fränkischen biergartenküche sind die gegrillte schweinshaxe und das schäufele bekannt. die schweinshaxe wird meist im ofen oder am grill gegart, bis eine knusprige kruste entsteht. als beilagen werden kartoffelknödel, sauerkraut, krautsalat oder dunkelbiersoßen gereicht. das schäufele stammt aus der schweineschulter und wird traditionell mit kloß und soße serviert. ein weiterer klassiker ist das schweineschnitzel wiener art. dabei handelt es sich um ein paniertes schweineschnitzel, das in fett goldgelb ausgebacken wird. das original wiener schnitzel hingegen wird ausschließlich aus der kalbsoberschale hergestellt. darüber hinaus spielt schweinefleisch eine zentrale rolle in der herstellung von wurst- und schinkenwaren. zu den bekannten erzeugnissen gehören kochschinken, rohschinken, katenschinken, kasseler, brühwürste wie fleischwurst und bockwurst sowie rohwürste wie salami oder mettwurst. durch pökeln, räuchern, trocknen oder kochen entstehen zahlreiche produkte mit unterschiedlichen geschmacksprofilen und haltbarkeiten. nicht alle menschen verzehren schweinefleisch. im islam und im judentum ist der verzehr von schweinefleisch aus religiösen gründen verboten. daneben verzichten manche personen aus gesundheitlichen, ethischen oder persönlichen gründen auf schweinefleisch. die deutsche gesellschaft für ernährung (dge) empfiehlt für erwachsene insgesamt nicht mehr als 300 bis 600 g fleisch und wurstwaren pro woche. bevorzugt werden dabei magere fleischstücke sowie eine ausgewogene ernährung mit regelmäßigem verzehr pflanzlicher lebensmittel. ein hoher konsum insbesondere von stark verarbeiteten fleischprodukten wie wurstwaren wird aus gesundheitlicher sicht kritisch bewertet. aufgabe: nenne die gerichte aus schweinefleisch, die auf den bildern zu sehen sind. alle gerichte werden im text genannt gericht bezeichnung gericht bezeichnung"
@@ -505,8 +670,9 @@ window.BS03_RESOURCES = {
       "topic": "fleisch",
       "sourceFile": "Informationstext Rumpsteak und Rindfleisch_00cfc2023432deecee539baf0904bea5.pdf",
       "fileType": "pdf",
+      "pdfUrl": "assets/pdfs/informationstext-rumpsteak-und-rindfleisch.pdf",
       "wordCount": 1763,
-      "extractedImageCount": 4,
+      "extractedImageCount": 0,
       "warnings": [],
       "blocks": [
         {
@@ -582,6 +748,7 @@ window.BS03_RESOURCES = {
       "topic": "saucen-fonds",
       "sourceFile": "Aufgeschlagene Buttersaucen_5dc058d34d7711b8e3fb002cec492bd5.docx",
       "fileType": "docx",
+      "pdfUrl": "assets/pdfs/aufgeschlagene-buttersaucen.pdf",
       "wordCount": 91,
       "extractedImageCount": 7,
       "warnings": [],
@@ -596,25 +763,52 @@ window.BS03_RESOURCES = {
           "text": "1.) Beschreibe die Herstellung einer Holländischen Sauce. Die Bilder zeigen die wesentlichen Arbeitsschritte."
         },
         {
-          "type": "table",
-          "headers": [],
-          "rows": [
-            [
-              "1.",
-              ""
-            ],
-            [
-              "2.",
-              ""
-            ],
-            [
-              "3.",
-              ""
-            ],
-            [
-              "4.",
-              ""
-            ]
+          "type": "item-list",
+          "items": [
+            {
+              "text": "1.",
+              "images": [
+                {
+                  "src": "assets/resource-images/aufgeschlagene-buttersaucen/img-01.png",
+                  "width": 510,
+                  "height": 336,
+                  "alt": "Abbildung 1 – Aufgeschlagene Buttersaucen"
+                }
+              ]
+            },
+            {
+              "text": "2.",
+              "images": [
+                {
+                  "src": "assets/resource-images/aufgeschlagene-buttersaucen/img-02.png",
+                  "width": 514,
+                  "height": 280,
+                  "alt": "Abbildung 2 – Aufgeschlagene Buttersaucen"
+                }
+              ]
+            },
+            {
+              "text": "3.",
+              "images": [
+                {
+                  "src": "assets/resource-images/aufgeschlagene-buttersaucen/img-03.png",
+                  "width": 516,
+                  "height": 284,
+                  "alt": "Abbildung 3 – Aufgeschlagene Buttersaucen"
+                }
+              ]
+            },
+            {
+              "text": "4.",
+              "images": [
+                {
+                  "src": "assets/resource-images/aufgeschlagene-buttersaucen/img-04.png",
+                  "width": 516,
+                  "height": 286,
+                  "alt": "Abbildung 4 – Aufgeschlagene Buttersaucen"
+                }
+              ]
+            }
           ]
         },
         {
@@ -636,6 +830,27 @@ window.BS03_RESOURCES = {
         {
           "type": "paragraph",
           "text": "3.) Die Holländische Sauce ist sehr empfindlich und gerinnt leicht. Der Fachmann kennt verschiedene Verfahren, eine gerinnende oder bereits geronnene Sauce zu retten. Beschreibe die in den Bildern gezeigten Verfahren."
+        },
+        {
+          "type": "image",
+          "src": "assets/resource-images/aufgeschlagene-buttersaucen/img-05.png",
+          "width": 236,
+          "height": 180,
+          "alt": "Abbildung 5 – Aufgeschlagene Buttersaucen"
+        },
+        {
+          "type": "image",
+          "src": "assets/resource-images/aufgeschlagene-buttersaucen/img-06.png",
+          "width": 244,
+          "height": 178,
+          "alt": "Abbildung 6 – Aufgeschlagene Buttersaucen"
+        },
+        {
+          "type": "image",
+          "src": "assets/resource-images/aufgeschlagene-buttersaucen/img-07.png",
+          "width": 244,
+          "height": 178,
+          "alt": "Abbildung 7 – Aufgeschlagene Buttersaucen"
         }
       ],
       "searchText": "aufgeschlagene buttersaucen arbeitsblatt: aufgeschlagene buttersaucen 1.) beschreibe die herstellung einer holländischen sauce. die bilder zeigen die wesentlichen arbeitsschritte. 1. 2. 3. 4. 2.) begründe die arbeitsschritte: a.) warum wird zu aufgeschlagenen buttersaucen eine reduktion hergestellt? b.) warum gibt man warme butter beim aufschlagen anfangs nur in geringen mengen bei? c.) warum darf eine holländische sauce nicht unmittelbar auf der herdplatte warm gestellt werden? 3.) die holländische sauce ist sehr empfindlich und gerinnt leicht. der fachmann kennt verschiedene verfahren, eine gerinnende oder bereits geronnene sauce zu retten. beschreibe die in den bildern gezeigten verfahren."
@@ -646,6 +861,7 @@ window.BS03_RESOURCES = {
       "topic": "saucen-fonds",
       "sourceFile": "Braune Grundsaucen_dcb154fb73928182caa82bc28d5db3f8.docx",
       "fileType": "docx",
+      "pdfUrl": "assets/pdfs/braune-grundsaucen.pdf",
       "wordCount": 60,
       "extractedImageCount": 1,
       "warnings": [],
@@ -660,55 +876,32 @@ window.BS03_RESOURCES = {
           "text": "Bringe die Arbeitsschritte bei der Herstellung einer Demiglace in die richtige Reihenfolge."
         },
         {
-          "type": "table",
-          "headers": [],
-          "rows": [
-            [
-              "",
-              "Fett im Kochgeschirr erhitzen."
-            ],
-            [
-              "",
-              "Würzstoffe beifügen"
-            ],
-            [
-              "",
-              "Mit Brühe auffüllen und glattrühren."
-            ],
-            [
-              "",
-              "Ansatz mit Mehl bestäuben und durchrösten."
-            ],
-            [
-              "",
-              "Gehackte Knochen stark anbraten und bräunen."
-            ],
-            [
-              "",
-              "Grundsauce auskochen."
-            ],
-            [
-              "",
-              "Mirepoix anbraten"
-            ],
-            [
-              "",
-              "Tomatenmark beigeben und mitschwitzen."
-            ],
-            [
-              "",
-              "Ansatz mehrmals ablöschen und glasieren."
-            ],
-            [
-              "",
-              "Passieren und entfetten."
-            ]
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Fett im Kochgeschirr erhitzen.",
+            "Würzstoffe beifügen",
+            "Mit Brühe auffüllen und glattrühren.",
+            "Ansatz mit Mehl bestäuben und durchrösten.",
+            "Gehackte Knochen stark anbraten und bräunen.",
+            "Grundsauce auskochen.",
+            "Mirepoix anbraten",
+            "Tomatenmark beigeben und mitschwitzen.",
+            "Ansatz mehrmals ablöschen und glasieren.",
+            "Passieren und entfetten."
           ]
         },
         {
           "type": "heading",
           "level": 3,
           "text": "Fehler bei der Herstellung + Erklärungen"
+        },
+        {
+          "type": "image",
+          "src": "assets/resource-images/braune-grundsaucen/img-01.png",
+          "width": 695,
+          "height": 856,
+          "alt": "Abbildung 1 – Braune Grundsaucen"
         }
       ],
       "searchText": "braune grundsaucen arbeitsblatt braune grundsaucen bringe die arbeitsschritte bei der herstellung einer demiglace in die richtige reihenfolge. fett im kochgeschirr erhitzen. würzstoffe beifügen mit brühe auffüllen und glattrühren. ansatz mit mehl bestäuben und durchrösten. gehackte knochen stark anbraten und bräunen. grundsauce auskochen. mirepoix anbraten tomatenmark beigeben und mitschwitzen. ansatz mehrmals ablöschen und glasieren. passieren und entfetten. fehler bei der herstellung + erklärungen"
@@ -719,6 +912,7 @@ window.BS03_RESOURCES = {
       "topic": "saucen-fonds",
       "sourceFile": "Saucen-Fonds Übersicht_816fc1376456afcd0d09fbf7702330fe.doc",
       "fileType": "doc",
+      "pdfUrl": "assets/pdfs/saucen-fonds-uebersicht.pdf",
       "wordCount": 1434,
       "extractedImageCount": 0,
       "warnings": [],
@@ -1344,6 +1538,7 @@ window.BS03_RESOURCES = {
       "topic": "saucen-fonds",
       "sourceFile": "Weiße Grundsaucen_97fc2c52eefe6cc13ce2771634c89eec.docx",
       "fileType": "docx",
+      "pdfUrl": "assets/pdfs/weisse-grundsaucen.pdf",
       "wordCount": 149,
       "extractedImageCount": 3,
       "warnings": [],
@@ -1358,21 +1553,41 @@ window.BS03_RESOURCES = {
           "text": "Weiße Grundsaucen werden durch drei wesentliche Arbeitsschritte gekennzeichnet."
         },
         {
-          "type": "table",
-          "headers": [],
-          "rows": [
-            [
-              "1. Roux herstellen\nGrund:",
-              ""
-            ],
-            [
-              "2. Flüssigkeit (Brühe, Milch) aufgießen\nGrund:",
-              ""
-            ],
-            [
-              "3. Auskochen\nGrund:",
-              ""
-            ]
+          "type": "item-list",
+          "items": [
+            {
+              "text": "1. Roux herstellen\nGrund:",
+              "images": [
+                {
+                  "src": "assets/resource-images/weisse-grundsaucen/img-01.png",
+                  "width": 314,
+                  "height": 250,
+                  "alt": "Abbildung 1 – Weiße Grundsaucen"
+                }
+              ]
+            },
+            {
+              "text": "2. Flüssigkeit (Brühe, Milch) aufgießen\nGrund:",
+              "images": [
+                {
+                  "src": "assets/resource-images/weisse-grundsaucen/img-02.png",
+                  "width": 300,
+                  "height": 228,
+                  "alt": "Abbildung 2 – Weiße Grundsaucen"
+                }
+              ]
+            },
+            {
+              "text": "3. Auskochen\nGrund:",
+              "images": [
+                {
+                  "src": "assets/resource-images/weisse-grundsaucen/img-03.png",
+                  "width": 296,
+                  "height": 230,
+                  "alt": "Abbildung 3 – Weiße Grundsaucen"
+                }
+              ]
+            }
           ]
         },
         {
@@ -1380,33 +1595,17 @@ window.BS03_RESOURCES = {
           "text": "Bringe die Arbeitsschritte bei der Herstellung der Grundsaucen in die richtige Reihenfolge (Ziffern 1-8)."
         },
         {
-          "type": "table",
-          "headers": [],
-          "rows": [
-            [
-              "",
-              "Heiße Brühe auffüllen.",
-              "",
-              "Ansatz mit Schneebesen glattrühren."
-            ],
-            [
-              "",
-              "Passieren.",
-              "",
-              "Butter erhitzen."
-            ],
-            [
-              "",
-              "Mehl hinzugeben.",
-              "",
-              "Etwa 30 Minuten auskochen."
-            ],
-            [
-              "",
-              "Mehlschwitze abkühlen lassen.",
-              "",
-              "Hell anschwitzen."
-            ]
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Heiße Brühe auffüllen.",
+            "Ansatz mit Schneebesen glattrühren.",
+            "Passieren.",
+            "Butter erhitzen.",
+            "Mehl hinzugeben.",
+            "Etwa 30 Minuten auskochen.",
+            "Mehlschwitze abkühlen lassen.",
+            "Hell anschwitzen."
           ]
         },
         {
@@ -1461,6 +1660,7 @@ window.BS03_RESOURCES = {
       "topic": "fachrechnen",
       "sourceFile": "Materialverlustberechnung weitere Übungen_5f492b4b5ebaf174ebcdf8946c061333.docx",
       "fileType": "docx",
+      "pdfUrl": "assets/pdfs/materialverlustberechnung-weitere-uebungen.pdf",
       "wordCount": 152,
       "extractedImageCount": 0,
       "warnings": [],
@@ -1586,6 +1786,7 @@ window.BS03_RESOURCES = {
       "topic": "fachrechnen",
       "sourceFile": "Übungen Berechnung der Mehrwertsteur_543776f5854d768f0c27a0d58d61fcc2.docx",
       "fileType": "docx",
+      "pdfUrl": "assets/pdfs/uebungen-berechnung-der-mehrwertsteuer.pdf",
       "wordCount": 72,
       "extractedImageCount": 0,
       "warnings": [],
@@ -1703,6 +1904,7 @@ window.BS03_RESOURCES = {
       "topic": "fachrechnen",
       "sourceFile": "Übungen Materialverlustberechnung_fd1525a11dd366f131bd076d655876d1.docx",
       "fileType": "docx",
+      "pdfUrl": "assets/pdfs/uebungen-materialverlustberechnung.pdf",
       "wordCount": 738,
       "extractedImageCount": 3,
       "warnings": [],
@@ -1819,12 +2021,33 @@ window.BS03_RESOURCES = {
           "text": "% kg"
         },
         {
+          "type": "image",
+          "src": "assets/resource-images/uebungen-materialverlustberechnung/img-01.png",
+          "width": 640,
+          "height": 556,
+          "alt": "Abbildung 1 – Übungen Materialverlustberechnung"
+        },
+        {
           "type": "paragraph",
           "text": "Rohmenge 100% (immer) 40 kg"
         },
         {
+          "type": "image",
+          "src": "assets/resource-images/uebungen-materialverlustberechnung/img-02.png",
+          "width": 640,
+          "height": 528,
+          "alt": "Abbildung 2 – Übungen Materialverlustberechnung"
+        },
+        {
           "type": "paragraph",
           "text": "- Verlust"
+        },
+        {
+          "type": "image",
+          "src": "assets/resource-images/uebungen-materialverlustberechnung/img-03.png",
+          "width": 640,
+          "height": 474,
+          "alt": "Abbildung 3 – Übungen Materialverlustberechnung"
         },
         {
           "type": "paragraph",
