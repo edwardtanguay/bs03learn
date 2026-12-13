@@ -289,8 +289,9 @@
 
     .readiness-mini-head strong {
       color: var(--text);
-      font-family: var(--font-mono);
+      font-family: var(--font-sans);
       font-variant-numeric: tabular-nums;
+      font-weight: 600;
     }
 
     .progress-bar {
@@ -831,12 +832,13 @@
     }
 
     .kpi-value {
-      font-family: var(--font-mono);
+      font-family: var(--font-sans);
       font-variant-numeric: tabular-nums;
-      font-size: 1.55rem;
+      font-size: 1.5rem;
       font-weight: 700;
+      letter-spacing: -0.02em;
       color: var(--text);
-      line-height: 1.1;
+      line-height: 1.15;
     }
 
     .kpi-sub {
@@ -956,7 +958,7 @@
 
     .key-numbers {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
       gap: 10px;
       margin-bottom: 22px;
     }
@@ -965,21 +967,26 @@
       background: var(--bg-elevated);
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
-      padding: 11px 13px;
-    }
-
-    .key-num-val {
-      font-family: var(--font-mono);
-      font-variant-numeric: tabular-nums;
-      font-size: 0.98rem;
-      font-weight: 700;
-      color: var(--accent-hover);
-      margin-bottom: 2px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
     }
 
     .key-num-lbl {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
+      line-height: 1.3;
       color: var(--text-muted);
+    }
+
+    .key-num-val {
+      font-family: var(--font-sans);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.9rem;
+      font-weight: 600;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+      color: var(--accent-hover);
     }
 
     .study-section {
@@ -2645,8 +2652,8 @@
             <div class="key-numbers">
               ${topic.keyNumbers.map(kn => `
                 <div class="key-num-item">
-                  <div class="key-num-val">${esc(kn.value)}</div>
                   <div class="key-num-lbl">${esc(kn.label)}</div>
+                  <div class="key-num-val">${esc(kn.value)}</div>
                 </div>
               `).join("")}
             </div>
@@ -3162,7 +3169,7 @@
                     <div style="display:flex; justify-content:space-between; align-items:center; padding:10px 12px; background:var(--bg-elevated); border-radius:8px; border:1px solid var(--border); font-size:0.88rem;">
                       <span>${esc(h.date)}</span>
                       <div style="display:flex; align-items:center; gap:10px;">
-                        <span style="font-family:var(--font-mono);">${h.pct} %</span>
+                        <span style="font-variant-numeric:tabular-nums; font-weight:600;">${h.pct} %</span>
                         <span class="badge ${h.passed ? "badge-herb" : "badge-danger"}">Note ${esc(h.grade)} · ${h.passed ? "Bestanden" : "Nicht bestanden"}</span>
                       </div>
                     </div>
@@ -3212,7 +3219,7 @@
                     return `
                       <div class="card-subtle">
                         <div style="font-size:0.84rem; color:var(--text-muted);">${esc(t.title)}</div>
-                        <div style="font-family:var(--font-mono); font-size:1.25rem; font-weight:700; margin:4px 0;">${tok} / ${tqs.length} (${tpct} %)</div>
+                        <div style="font-variant-numeric:tabular-nums; font-size:1.2rem; font-weight:700; letter-spacing:-0.02em; margin:4px 0;">${tok} / ${tqs.length} (${tpct} %)</div>
                         <div class="progress-bar"><div class="progress-fill" style="width:${tpct}%"></div></div>
                       </div>
                     `;
