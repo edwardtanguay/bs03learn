@@ -51,6 +51,28 @@ This is a **zero-build static web application** deployed on **Vercel**.
 3. **Vercel Deployment:**
    - Deployed as a static site directly from the repository root (`index.html`, `js/`, `assets/`).
    - Exclude `/data/`, `/scripts/`, `node_modules/`, and `package*.json` via `.vercelignore` so raw school worksheets and parser tooling are not publicly served.
+4. **State Persistence & URL Permalinks (Hash Routing):**
+   - **URL Format:** Use hash-based routes with query parameters (`#<view>?key=value&...`) so permalinks work identically on Vercel (zero server rewrites) and when opened directly via `file://`.
+   - **Live Sync & Precedence:**
+     - Keep `window.location.hash` continuously synchronized with the current UI state so copying the browser address bar always yields an accurate permalink.
+     - Persist the last UI state (and active local sessions) in `localStorage` under a dedicated key (separate from learning progress `bs03learn_progress_v1`, e.g., `bs03learn_ui_state_v1`).
+     - **Precedence on page load:** If the URL contains an explicit hash route, the URL wins over saved `localStorage` UI state (without touching or overwriting the recipient's own learning progress). If opened at the bare root URL (no hash), restore the last saved UI state from `localStorage` and reflect it into the hash via `replaceState`.
+     - Invalid or unknown hash views/parameters MUST fall back gracefully to safe defaults without errors.
+   - **Per-View Permalink Schema & Refresh Behavior:**
+     - **Dashboard:** `#dashboard`
+     - **Lernen (`study`):** `#study?topic=<topicId>&tab=<summary|raw>&doc=<rawDocId[,...]>` — restores selected topic, sub-tab, and expanded raw worksheets.
+     - **Karteikarten (`cards`):** `#cards?topic=<all|topicId>&filter=<all|review|known>&card=<cardId>` — local refresh restores deck order, current card, flipped state, and hint state from `localStorage`. When opening a shared permalink with `card=<cardId>`, jump directly to that card (falling back to `filter=all` if the recipient's own progress filter would otherwise hide it).
+     - **Quiz & Klausur-Simulation (`quiz`):** `#quiz?mode=<topic|exam>&topic=<all|topicId>&timer=<0|20|30|45>&q=<questionId>` — split local session vs. permalink:
+       - **Local refresh:** Restore the full in-progress session from `localStorage` (shuffled question order, entered answers, checked feedback state, finished screen, and remaining exam timer).
+       - **Shared permalink (`q=<questionId>`):** If no matching local active session exists for that question, open directly to that specific question in a fresh session starting at that question (never leaking the sender's answers).
+     - **Fachrechnen-Trainer (`calc`):** `#calc?type=<all|calcType>&seed=<int>&formulas=<0|1>` — use a deterministic seeded PRNG (e.g., Mulberry32) driven by `seed` so both local refresh and shared permalinks reproduce the **exact same** generated math problem. Local refresh also restores the user's current input and feedback state from `localStorage`.
+     - **Suche & Glossar (`search`):** `#search?q=<query>&topic=<all|topicId>&doc=<docId>` — restores search query, glossary topic filter, and (when `doc` is present) opens the document preview modal.
+   - **Browser History (`Back` / `Forward`):**
+     - Push history entries on meaningful navigation (view changes, topic/sub-tab/mode/dropdown changes, stepping to a new card/question, generating a new math problem, opening a worksheet preview).
+     - Use `history.replaceState` for fine-grained updates (typing in the search box or numeric inputs, flipping a card, showing a hint, initial hydration) so the Back button stays clean.
+     - Listen to `hashchange` / `popstate` to re-hydrate state when the user navigates with browser Back/Forward.
+   - **Share / Copy Link UI:**
+     - Provide a subtle, accessible German **"Link kopieren"** button (available on both desktop sidebar and mobile header) that copies the current permalink (`window.location.href`, with a fallback when `navigator.clipboard` is unavailable on `file://`) and shows brief inline confirmation (**"Kopiert!"**).
 
 ---
 
@@ -109,4 +131,5 @@ Before considering any feature or change complete:
 - Verify no native `<select>`, `alert()`, `confirm()`, or `prompt()` was introduced.
 - Verify every `<img>` has a skeleton loading wrapper and explicit aspect ratio.
 - Verify responsive behavior at mobile (`375px`), tablet (`768px`), and desktop (`1280px+`) viewports.
+- Verify state persistence on reload, URL permalinks (opening a hash URL directly in a fresh session), browser Back/Forward navigation, and the "Link kopieren" action.
 - If `/data/resources/` was modified, run `npm run pd` and verify `/js/data-resources.js` updated cleanly without overwriting curated content.

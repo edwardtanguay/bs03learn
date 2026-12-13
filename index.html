@@ -1435,6 +1435,10 @@
             <div class="progress-fill" id="sidebar-readiness-bar" style="width:0%"></div>
           </div>
         </div>
+        <button type="button" class="btn btn-sm" id="btn-copy-link-sidebar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          <span>Link kopieren</span>
+        </button>
         <button type="button" class="btn btn-ghost btn-sm" id="btn-reset-sidebar">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
           <span>Fortschritt zurücksetzen</span>
@@ -1456,6 +1460,9 @@
         </div>
         <div style="display:flex; align-items:center; gap:8px;">
           <span class="badge badge-accent" id="mobile-readiness-pct">0 %</span>
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-copy-link-mobile" aria-label="Link kopieren" title="Link kopieren" style="padding:0 8px;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          </button>
           <button type="button" class="btn btn-ghost btn-sm" id="btn-reset-mobile" aria-label="Fortschritt zurücksetzen" style="padding:0 8px;">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
           </button>
@@ -1494,6 +1501,10 @@
       "use strict";
 
       const STORAGE_KEY = "bs03learn_progress_v1";
+      const UI_STATE_KEY = "bs03learn_ui_state_v1";
+      const VALID_VIEWS = ["dashboard", "study", "cards", "quiz", "calc", "search"];
+      const VALID_CALC_TYPES = ["all", "loss_pct", "reinmenge", "rohmenge", "portions", "mwst_brutto", "mwst_netto", "mwst_from_tax"];
+      const VALID_EXAM_TIMERS = [0, 20, 30, 45];
       const RESOURCES = window.BS03_RESOURCES || { topics: [], documents: [], stats: {} };
       const LEARNING = window.BS03_LEARNING || { topics: [], flashcards: [], quizQuestions: [], glossary: [], formulas: [] };
 
@@ -1508,7 +1519,8 @@
         check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
         shuffle: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>',
         flip: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>',
-        warn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>'
+        warn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
+        link: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>'
       };
 
       const NAV_ITEMS = [
@@ -1571,12 +1583,15 @@
         quizActive: null, // { mode, questions, index, answers, submitted, timerSec, timerId, finished }
 
         calcType: "all",
+        calcSeed: null,
+        calcInput: "",
         calcProblem: null,
         calcFeedback: null,
         calcShowFormulas: false,
 
         searchQuery: "",
-        glossaryTopic: "all"
+        glossaryTopic: "all",
+        searchPreviewDocId: null
       };
 
       // Utilities
@@ -1854,11 +1869,16 @@
         setTimeout(() => modalCloseBtn.focus(), 30);
       }
 
-      function closeModal() {
+      function closeModal(skipSync = false) {
+        const hadPreviewDoc = !!state.searchPreviewDocId;
         modalBackdrop.classList.remove("is-open");
         modalBackdrop.setAttribute("aria-hidden", "true");
         if (modalReturnFocus && typeof modalReturnFocus.focus === "function") {
           modalReturnFocus.focus();
+        }
+        if (hadPreviewDoc) {
+          state.searchPreviewDocId = null;
+          if (!skipSync) syncUrlAndState({ push: false });
         }
       }
 
@@ -1894,6 +1914,395 @@
 
       document.getElementById("btn-reset-sidebar").addEventListener("click", confirmResetProgress);
       document.getElementById("btn-reset-mobile").addEventListener("click", confirmResetProgress);
+
+      // Copy Permalink Button (Desktop + Mobile)
+      function copyTextWithFallback(text) {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+          return navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+        }
+        return Promise.resolve(fallbackCopy(text));
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch { /* ignore */ }
+        document.body.removeChild(ta);
+      }
+
+      function setupCopyLinkButton(btn, isIconOnly) {
+        if (!btn) return;
+        let resetTimer = null;
+        const originalHtml = btn.innerHTML;
+        btn.addEventListener("click", () => {
+          syncUrlAndState({ push: false });
+          const url = window.location.href;
+          copyTextWithFallback(url).then(() => {
+            if (resetTimer) clearTimeout(resetTimer);
+            btn.classList.add("btn-herb");
+            btn.innerHTML = isIconOnly
+              ? ICONS.check
+              : `${ICONS.check}<span>Link kopiert!</span>`;
+            resetTimer = setTimeout(() => {
+              btn.classList.remove("btn-herb");
+              btn.innerHTML = originalHtml;
+            }, 1800);
+          });
+        });
+      }
+
+      setupCopyLinkButton(document.getElementById("btn-copy-link-sidebar"), false);
+      setupCopyLinkButton(document.getElementById("btn-copy-link-mobile"), true);
+
+      // ============================================================
+      // STATE PERSISTENCE & URL HASH PERMALINKS
+      // ============================================================
+      let lastSyncedHash = "";
+
+      function isValidTopicId(id) {
+        return LEARNING.topics.some(t => t.id === id);
+      }
+
+      function buildHashFromState() {
+        const params = new URLSearchParams();
+        if (state.view === "study") {
+          params.set("topic", state.studyTopic);
+          if (state.studySubTab === "raw") {
+            params.set("tab", "raw");
+            const topicDocIds = (RESOURCES.documents || [])
+              .filter(d => d.topic === state.studyTopic && state.openRawDocs[d.id])
+              .map(d => d.id);
+            if (topicDocIds.length) params.set("doc", topicDocIds.join(","));
+          }
+        } else if (state.view === "cards") {
+          if (state.cardTopic !== "all") params.set("topic", state.cardTopic);
+          if (state.cardFilter !== "all") params.set("filter", state.cardFilter);
+          const curCard = state.cardDeck[state.cardIndex];
+          if (curCard) params.set("card", curCard.id);
+        } else if (state.view === "quiz") {
+          const mode = state.quizActive ? state.quizActive.mode : state.quizMode;
+          params.set("mode", mode);
+          if (mode === "topic" && state.quizTopic !== "all") {
+            params.set("topic", state.quizTopic);
+          }
+          if (mode === "exam" && state.examDurationMin !== 30) {
+            params.set("timer", String(state.examDurationMin));
+          }
+          if (state.quizActive && !state.quizActive.finished) {
+            const curQ = state.quizActive.questions[state.quizActive.index];
+            if (curQ) params.set("q", curQ.id);
+          }
+        } else if (state.view === "calc") {
+          if (state.calcType !== "all") params.set("type", state.calcType);
+          if (state.calcSeed) params.set("seed", String(state.calcSeed));
+          if (state.calcShowFormulas) params.set("formulas", "1");
+        } else if (state.view === "search") {
+          if (state.searchQuery.trim()) params.set("q", state.searchQuery);
+          if (state.glossaryTopic !== "all") params.set("topic", state.glossaryTopic);
+          if (state.searchPreviewDocId) params.set("doc", state.searchPreviewDocId);
+        }
+        const qs = params.toString();
+        return `#${state.view}${qs ? "?" + qs : ""}`;
+      }
+
+      function parseHash(hashStr) {
+        const raw = String(hashStr || "").replace(/^#/, "");
+        if (!raw) return null;
+        const qIdx = raw.indexOf("?");
+        const view = qIdx >= 0 ? raw.slice(0, qIdx) : raw;
+        if (!VALID_VIEWS.includes(view)) return null;
+        const params = {};
+        if (qIdx >= 0) {
+          const sp = new URLSearchParams(raw.slice(qIdx + 1));
+          sp.forEach((v, k) => { params[k] = v; });
+        }
+        return { view, params };
+      }
+
+      function loadUiState() {
+        try {
+          const raw = localStorage.getItem(UI_STATE_KEY);
+          if (!raw) return null;
+          return JSON.parse(raw);
+        } catch {
+          return null;
+        }
+      }
+
+      function saveUiState() {
+        try {
+          const qa = state.quizActive;
+          const snapshot = {
+            view: state.view,
+            studyTopic: state.studyTopic,
+            studySubTab: state.studySubTab,
+            openRawDocs: state.openRawDocs,
+            cardTopic: state.cardTopic,
+            cardFilter: state.cardFilter,
+            cardDeckIds: state.cardDeck.map(c => c.id),
+            cardIndex: state.cardIndex,
+            cardFlipped: state.cardFlipped,
+            cardShowHint: state.cardShowHint,
+            quizMode: state.quizMode,
+            quizTopic: state.quizTopic,
+            examDurationMin: state.examDurationMin,
+            quizActive: qa ? {
+              mode: qa.mode,
+              questionIds: qa.questions.map(q => q.id),
+              index: qa.index,
+              answers: qa.answers,
+              checked: qa.checked,
+              finished: qa.finished,
+              timerSec: qa.timerSec
+            } : null,
+            calcType: state.calcType,
+            calcSeed: state.calcSeed,
+            calcInput: state.calcInput,
+            calcFeedback: state.calcFeedback,
+            calcShowFormulas: state.calcShowFormulas,
+            searchQuery: state.searchQuery,
+            glossaryTopic: state.glossaryTopic,
+            searchPreviewDocId: state.searchPreviewDocId
+          };
+          localStorage.setItem(UI_STATE_KEY, JSON.stringify(snapshot));
+        } catch { /* ignore storage quota */ }
+      }
+
+      function syncUrlAndState({ push = false } = {}) {
+        saveUiState();
+        const nextHash = buildHashFromState();
+        if (window.location.hash === nextHash) {
+          lastSyncedHash = nextHash;
+          return;
+        }
+        lastSyncedHash = nextHash;
+        try {
+          if (push) history.pushState(null, "", nextHash);
+          else history.replaceState(null, "", nextHash);
+        } catch {
+          window.location.hash = nextHash;
+        }
+      }
+
+      function restoreQuizActiveFromSnapshot(snap) {
+        if (!snap || !Array.isArray(snap.questionIds) || !snap.questionIds.length) return null;
+        const byId = new Map(LEARNING.quizQuestions.map(q => [q.id, q]));
+        const questions = snap.questionIds.map(id => byId.get(id)).filter(Boolean);
+        if (!questions.length) return null;
+        const index = Math.max(0, Math.min(Number(snap.index) || 0, questions.length - 1));
+        return {
+          mode: snap.mode === "exam" ? "exam" : "topic",
+          questions,
+          index,
+          answers: snap.answers && typeof snap.answers === "object" ? snap.answers : {},
+          checked: snap.checked && typeof snap.checked === "object" ? snap.checked : {},
+          finished: !!snap.finished,
+          timerSec: typeof snap.timerSec === "number" ? Math.max(0, snap.timerSec) : null,
+          timerId: null
+        };
+      }
+
+      function buildPermalinkQuizSession(qId, mode, topic) {
+        const targetQ = LEARNING.quizQuestions.find(q => q.id === qId);
+        if (!targetQ) return null;
+        let rest;
+        if (mode === "exam") {
+          const picked = [];
+          LEARNING.topics.forEach(t => {
+            const tq = LEARNING.quizQuestions.filter(q => q.topic === t.id && q.id !== qId);
+            picked.push(...tq.slice(0, t.id === targetQ.topic ? 4 : 5));
+          });
+          rest = picked;
+        } else {
+          rest = LEARNING.quizQuestions.filter(q => q.id !== qId && (topic === "all" || q.topic === topic));
+        }
+        return {
+          mode,
+          questions: [targetQ, ...rest],
+          index: 0,
+          answers: {},
+          checked: {},
+          finished: false,
+          timerSec: mode === "exam" && state.examDurationMin > 0 ? state.examDurationMin * 60 : null,
+          timerId: null
+        };
+      }
+
+      function hydrateFromSavedState(saved) {
+        if (!saved || typeof saved !== "object") return;
+        if (VALID_VIEWS.includes(saved.view)) state.view = saved.view;
+        if (isValidTopicId(saved.studyTopic)) state.studyTopic = saved.studyTopic;
+        if (saved.studySubTab === "summary" || saved.studySubTab === "raw") state.studySubTab = saved.studySubTab;
+        if (saved.openRawDocs && typeof saved.openRawDocs === "object") state.openRawDocs = saved.openRawDocs;
+
+        if (saved.cardTopic === "all" || isValidTopicId(saved.cardTopic)) state.cardTopic = saved.cardTopic;
+        if (["all", "review", "known"].includes(saved.cardFilter)) state.cardFilter = saved.cardFilter;
+        if (Array.isArray(saved.cardDeckIds) && saved.cardDeckIds.length) {
+          const cardById = new Map(LEARNING.flashcards.map(c => [c.id, c]));
+          const deck = saved.cardDeckIds.map(id => cardById.get(id)).filter(Boolean);
+          if (deck.length) {
+            state.cardDeck = deck;
+            state.cardIndex = Math.max(0, Math.min(Number(saved.cardIndex) || 0, deck.length));
+            state.cardFlipped = !!saved.cardFlipped;
+            state.cardShowHint = !!saved.cardShowHint;
+          }
+        }
+
+        if (saved.quizMode === "topic" || saved.quizMode === "exam") state.quizMode = saved.quizMode;
+        if (saved.quizTopic === "all" || isValidTopicId(saved.quizTopic)) state.quizTopic = saved.quizTopic;
+        if (VALID_EXAM_TIMERS.includes(Number(saved.examDurationMin))) state.examDurationMin = Number(saved.examDurationMin);
+        state.quizActive = restoreQuizActiveFromSnapshot(saved.quizActive);
+        if (state.quizActive && !state.quizActive.finished && state.quizActive.timerSec !== null) {
+          startExamTimer();
+        }
+
+        if (VALID_CALC_TYPES.includes(saved.calcType)) state.calcType = saved.calcType;
+        if (Number.isInteger(saved.calcSeed) && saved.calcSeed > 0) {
+          state.calcSeed = saved.calcSeed;
+          state.calcProblem = generateCalcProblem(state.calcType, state.calcSeed);
+          state.calcInput = typeof saved.calcInput === "string" ? saved.calcInput : "";
+          state.calcFeedback = saved.calcFeedback || null;
+        }
+        state.calcShowFormulas = !!saved.calcShowFormulas;
+
+        if (typeof saved.searchQuery === "string") state.searchQuery = saved.searchQuery;
+        if (saved.glossaryTopic === "all" || isValidTopicId(saved.glossaryTopic)) state.glossaryTopic = saved.glossaryTopic;
+        if (typeof saved.searchPreviewDocId === "string" && (RESOURCES.documents || []).some(d => d.id === saved.searchPreviewDocId)) {
+          state.searchPreviewDocId = saved.searchPreviewDocId;
+        }
+      }
+
+      function applyParsedHash(parsed, saved, { isInitialBoot = false } = {}) {
+        if (!parsed) return;
+        const { view, params } = parsed;
+        if (view !== "quiz") stopExamTimer();
+        state.view = view;
+        if (view !== "search") state.searchPreviewDocId = null;
+
+        if (view === "study") {
+          state.studyTopic = isValidTopicId(params.topic) ? params.topic : (LEARNING.topics[0]?.id || "fisch");
+          state.studySubTab = params.tab === "raw" ? "raw" : "summary";
+          if (params.doc) {
+            state.openRawDocs = {};
+            params.doc.split(",").forEach(id => {
+              if (id) state.openRawDocs[id] = true;
+            });
+          } else if (state.studySubTab === "raw" && !isInitialBoot) {
+            state.openRawDocs = {};
+          }
+        } else if (view === "cards") {
+          const nextTopic = params.topic && (params.topic === "all" || isValidTopicId(params.topic)) ? params.topic : "all";
+          const nextFilter = ["all", "review", "known"].includes(params.filter) ? params.filter : "all";
+          const requestedCardId = params.card || null;
+
+          // Reuse saved local deck if it matches the URL (e.g. local refresh)
+          const savedCurCardId = saved?.cardDeckIds?.[saved.cardIndex];
+          const matchesSaved = isInitialBoot && saved &&
+            saved.cardTopic === nextTopic &&
+            saved.cardFilter === nextFilter &&
+            (!requestedCardId || savedCurCardId === requestedCardId);
+
+          state.cardTopic = nextTopic;
+          state.cardFilter = nextFilter;
+
+          if (!matchesSaved) {
+            rebuildCardDeck(false);
+            if (requestedCardId && LEARNING.flashcards.some(c => c.id === requestedCardId)) {
+              let idx = state.cardDeck.findIndex(c => c.id === requestedCardId);
+              if (idx < 0) {
+                // Shared card might be hidden by recipient's personal progress filter — fall back to "all"
+                state.cardFilter = "all";
+                rebuildCardDeck(false);
+                idx = state.cardDeck.findIndex(c => c.id === requestedCardId);
+              }
+              if (idx < 0) {
+                state.cardTopic = "all";
+                rebuildCardDeck(false);
+                idx = state.cardDeck.findIndex(c => c.id === requestedCardId);
+              }
+              if (idx >= 0) state.cardIndex = idx;
+            }
+          }
+        } else if (view === "quiz") {
+          const nextMode = params.mode === "exam" ? "exam" : "topic";
+          const nextTopic = params.topic && (params.topic === "all" || isValidTopicId(params.topic)) ? params.topic : "all";
+          const nextTimer = VALID_EXAM_TIMERS.includes(Number(params.timer)) ? Number(params.timer) : 30;
+          state.quizMode = nextMode;
+          state.quizTopic = nextTopic;
+          state.examDurationMin = nextTimer;
+
+          if (params.q) {
+            // Check if current in-memory or saved local session already contains this question
+            const candidate = state.quizActive && state.quizActive.mode === nextMode
+              ? state.quizActive
+              : (isInitialBoot && saved?.quizActive?.mode === nextMode ? restoreQuizActiveFromSnapshot(saved.quizActive) : null);
+            const existingIdx = candidate ? candidate.questions.findIndex(q => q.id === params.q) : -1;
+
+            if (candidate && existingIdx >= 0 && !candidate.finished) {
+              state.quizActive = candidate;
+              state.quizActive.index = existingIdx;
+              if (state.quizActive.timerSec !== null && !state.quizActive.timerId) {
+                startExamTimer();
+              }
+            } else {
+              stopExamTimer();
+              state.quizActive = buildPermalinkQuizSession(params.q, nextMode, nextTopic);
+              if (state.quizActive && state.quizActive.timerSec !== null) {
+                startExamTimer();
+              }
+            }
+          } else {
+            // No ?q= in URL: preserve finished results on initial local refresh, otherwise show setup
+            const keepFinished = isInitialBoot && state.quizActive && state.quizActive.finished && state.quizActive.mode === nextMode;
+            if (!keepFinished) {
+              stopExamTimer();
+              state.quizActive = null;
+            }
+          }
+        } else if (view === "calc") {
+          const nextType = VALID_CALC_TYPES.includes(params.type) ? params.type : "all";
+          const parsedSeed = Number(params.seed);
+          const nextSeed = Number.isInteger(parsedSeed) && parsedSeed > 0 ? parsedSeed : generateSeed();
+          const sameAsLocal = state.calcType === nextType && state.calcSeed === nextSeed && state.calcProblem;
+
+          state.calcType = nextType;
+          state.calcSeed = nextSeed;
+          state.calcShowFormulas = params.formulas === "1";
+
+          if (!sameAsLocal) {
+            state.calcProblem = generateCalcProblem(nextType, nextSeed);
+            if (isInitialBoot && saved && saved.calcType === nextType && saved.calcSeed === nextSeed) {
+              state.calcInput = typeof saved.calcInput === "string" ? saved.calcInput : "";
+              state.calcFeedback = saved.calcFeedback || null;
+            } else {
+              state.calcInput = "";
+              state.calcFeedback = null;
+            }
+          }
+        } else if (view === "search") {
+          state.searchQuery = typeof params.q === "string" ? params.q : "";
+          state.glossaryTopic = params.topic && (params.topic === "all" || isValidTopicId(params.topic)) ? params.topic : "all";
+          state.searchPreviewDocId = params.doc && (RESOURCES.documents || []).some(d => d.id === params.doc) ? params.doc : null;
+        }
+      }
+
+      function openDocPreviewModal(docId, pushHistory = true) {
+        const doc = (RESOURCES.documents || []).find(d => d.id === docId);
+        if (!doc) return;
+        state.searchPreviewDocId = doc.id;
+        syncUrlAndState({ push: pushHistory });
+        openModal({
+          title: doc.title,
+          wide: true,
+          bodyHtml: `<div style="display:flex; flex-direction:column; gap:10px;">${renderRawBlocksHtml(doc.blocks)}</div>`,
+          buttons: [{ label: "Schließen", variant: "btn-primary" }]
+        });
+      }
 
       // Navigation Rendering
       function renderNav() {
@@ -1951,6 +2360,7 @@
 
       function performNavigate(viewId, opts = {}) {
         state.view = viewId;
+        if (viewId !== "search") state.searchPreviewDocId = null;
         if (opts.studyTopic) {
           state.studyTopic = opts.studyTopic;
           state.studySubTab = opts.studySubTab || "summary";
@@ -1964,9 +2374,16 @@
           state.quizTopic = opts.quizTopic;
           state.quizActive = null;
         }
+        if (viewId === "calc" && !state.calcProblem) {
+          state.calcSeed = state.calcSeed || generateSeed();
+          state.calcProblem = generateCalcProblem(state.calcType, state.calcSeed);
+          state.calcInput = "";
+          state.calcFeedback = null;
+        }
         closeAllDropdowns();
         renderNav();
         renderCurrentView();
+        syncUrlAndState({ push: true });
         window.scrollTo({ top: 0, behavior: "instant" });
       }
 
@@ -2248,17 +2665,20 @@
         main.querySelectorAll("[data-study-topic]").forEach(btn => {
           btn.addEventListener("click", () => {
             state.studyTopic = btn.getAttribute("data-study-topic");
+            syncUrlAndState({ push: true });
             renderCurrentView();
           });
         });
 
         main.querySelector("#tab-summary").addEventListener("click", () => {
           state.studySubTab = "summary";
+          syncUrlAndState({ push: true });
           renderCurrentView();
         });
 
         main.querySelector("#tab-raw").addEventListener("click", () => {
           state.studySubTab = "raw";
+          syncUrlAndState({ push: true });
           renderCurrentView();
         });
 
@@ -2277,6 +2697,7 @@
           btn.addEventListener("click", () => {
             const id = btn.getAttribute("data-raw-toggle");
             state.openRawDocs[id] = !state.openRawDocs[id];
+            syncUrlAndState({ push: false });
             renderCurrentView();
           });
         });
@@ -2407,17 +2828,20 @@
         bindDropdown(main, "card-topic", (val) => {
           state.cardTopic = val;
           rebuildCardDeck(false);
+          syncUrlAndState({ push: true });
           renderCurrentView();
         });
 
         bindDropdown(main, "card-filter", (val) => {
           state.cardFilter = val;
           rebuildCardDeck(false);
+          syncUrlAndState({ push: true });
           renderCurrentView();
         });
 
         main.querySelector("#btn-shuffle-cards").addEventListener("click", () => {
           rebuildCardDeck(true);
+          syncUrlAndState({ push: false });
           renderCurrentView();
         });
 
@@ -2425,6 +2849,7 @@
         if (showAll) showAll.addEventListener("click", () => {
           state.cardFilter = "all";
           rebuildCardDeck(false);
+          syncUrlAndState({ push: true });
           renderCurrentView();
         });
 
@@ -2432,12 +2857,14 @@
         if (revUnsure) revUnsure.addEventListener("click", () => {
           state.cardFilter = "review";
           rebuildCardDeck(true);
+          syncUrlAndState({ push: true });
           renderCurrentView();
         });
 
         const restartDeck = main.querySelector("#btn-restart-deck");
         if (restartDeck) restartDeck.addEventListener("click", () => {
           rebuildCardDeck(false);
+          syncUrlAndState({ push: true });
           renderCurrentView();
         });
 
@@ -2445,6 +2872,7 @@
         if (surface) {
           const flip = () => {
             state.cardFlipped = !state.cardFlipped;
+            syncUrlAndState({ push: false });
             renderCurrentView();
           };
           surface.addEventListener("click", (e) => {
@@ -2464,6 +2892,7 @@
           hintBtn.addEventListener("click", (e) => {
             e.stopPropagation();
             state.cardShowHint = true;
+            syncUrlAndState({ push: false });
             renderCurrentView();
           });
         }
@@ -2471,6 +2900,7 @@
         const flipBtn = main.querySelector("#btn-flip-card");
         if (flipBtn) flipBtn.addEventListener("click", () => {
           state.cardFlipped = true;
+          syncUrlAndState({ push: false });
           renderCurrentView();
         });
 
@@ -2483,6 +2913,7 @@
           state.cardIndex++;
           state.cardFlipped = false;
           state.cardShowHint = false;
+          syncUrlAndState({ push: true });
           renderCurrentView();
         });
 
@@ -2493,6 +2924,7 @@
           state.cardIndex++;
           state.cardFlipped = false;
           state.cardShowHint = false;
+          syncUrlAndState({ push: true });
           renderCurrentView();
         });
       }
@@ -2526,6 +2958,27 @@
         return false;
       }
 
+      function startExamTimer() {
+        stopExamTimer();
+        if (!state.quizActive || state.quizActive.finished || state.quizActive.timerSec === null) return;
+        state.quizActive.timerId = setInterval(() => {
+          if (!state.quizActive || state.quizActive.finished) {
+            stopExamTimer();
+            return;
+          }
+          state.quizActive.timerSec--;
+          const el = document.getElementById("exam-timer-display");
+          if (el) {
+            el.textContent = formatTimer(state.quizActive.timerSec);
+            el.classList.toggle("is-low", state.quizActive.timerSec <= 180);
+          }
+          if (state.quizActive.timerSec % 5 === 0) saveUiState();
+          if (state.quizActive.timerSec <= 0) {
+            finishQuizSession();
+          }
+        }, 1000);
+      }
+
       function startQuizSession() {
         stopExamTimer();
         let pool = LEARNING.quizQuestions.slice();
@@ -2553,24 +3006,8 @@
           timerId: null
         };
 
-        if (state.quizActive.timerSec !== null) {
-          state.quizActive.timerId = setInterval(() => {
-            if (!state.quizActive || state.quizActive.finished) {
-              stopExamTimer();
-              return;
-            }
-            state.quizActive.timerSec--;
-            const el = document.getElementById("exam-timer-display");
-            if (el) {
-              el.textContent = formatTimer(state.quizActive.timerSec);
-              el.classList.toggle("is-low", state.quizActive.timerSec <= 180);
-            }
-            if (state.quizActive.timerSec <= 0) {
-              finishQuizSession();
-            }
-          }, 1000);
-        }
-
+        startExamTimer();
+        syncUrlAndState({ push: true });
         renderCurrentView();
       }
 
@@ -2605,6 +3042,7 @@
           progress.examHistory = progress.examHistory.slice(0, 8);
         }
         saveProgress();
+        syncUrlAndState({ push: true });
         renderCurrentView();
       }
 
@@ -2680,10 +3118,10 @@
             ` : ""}
           `;
 
-          main.querySelector("#mode-topic").addEventListener("click", () => { state.quizMode = "topic"; renderCurrentView(); });
-          main.querySelector("#mode-exam").addEventListener("click", () => { state.quizMode = "exam"; renderCurrentView(); });
-          bindDropdown(main, "quiz-topic", (v) => { state.quizTopic = v; renderCurrentView(); });
-          bindDropdown(main, "exam-timer", (v) => { state.examDurationMin = Number(v); renderCurrentView(); });
+          main.querySelector("#mode-topic").addEventListener("click", () => { state.quizMode = "topic"; syncUrlAndState({ push: true }); renderCurrentView(); });
+          main.querySelector("#mode-exam").addEventListener("click", () => { state.quizMode = "exam"; syncUrlAndState({ push: true }); renderCurrentView(); });
+          bindDropdown(main, "quiz-topic", (v) => { state.quizTopic = v; syncUrlAndState({ push: true }); renderCurrentView(); });
+          bindDropdown(main, "exam-timer", (v) => { state.examDurationMin = Number(v); syncUrlAndState({ push: true }); renderCurrentView(); });
           main.querySelector("#btn-start-quiz").addEventListener("click", startQuizSession);
           return;
         }
@@ -2753,7 +3191,7 @@
           `;
 
           main.querySelector("#btn-retry-quiz").addEventListener("click", startQuizSession);
-          main.querySelector("#btn-back-setup").addEventListener("click", () => { state.quizActive = null; renderCurrentView(); });
+          main.querySelector("#btn-back-setup").addEventListener("click", () => { state.quizActive = null; syncUrlAndState({ push: true }); renderCurrentView(); });
           return;
         }
 
@@ -2869,6 +3307,7 @@
                 onClick: () => {
                   stopExamTimer();
                   state.quizActive = null;
+                  syncUrlAndState({ push: true });
                   renderCurrentView();
                 }
               }
@@ -2879,6 +3318,7 @@
         main.querySelectorAll("[data-opt-single]").forEach(btn => {
           btn.addEventListener("click", () => {
             qa.answers[q.id] = Number(btn.getAttribute("data-opt-single"));
+            saveUiState();
             renderCurrentView();
           });
         });
@@ -2891,6 +3331,7 @@
             if (pos >= 0) cur.splice(pos, 1);
             else cur.push(idx);
             qa.answers[q.id] = cur;
+            saveUiState();
             renderCurrentView();
           });
         });
@@ -2899,6 +3340,7 @@
         if (numInput) {
           numInput.addEventListener("input", () => {
             qa.answers[q.id] = numInput.value;
+            saveUiState();
           });
           numInput.addEventListener("keydown", (e) => {
             if (e.key === "Enter") {
@@ -2912,7 +3354,7 @@
 
         const prevBtn = main.querySelector("#btn-prev-q");
         if (prevBtn) prevBtn.addEventListener("click", () => {
-          if (qa.index > 0) { qa.index--; renderCurrentView(); }
+          if (qa.index > 0) { qa.index--; syncUrlAndState({ push: true }); renderCurrentView(); }
         });
 
         const checkBtn = main.querySelector("#btn-check-q");
@@ -2920,12 +3362,14 @@
           qa.checked[q.id] = true;
           progress.quizAnswers[q.id] = { correct: evaluateQuestion(q, qa.answers[q.id]) };
           saveProgress();
+          saveUiState();
           renderCurrentView();
         });
 
         const nextBtn = main.querySelector("#btn-next-q");
         if (nextBtn) nextBtn.addEventListener("click", () => {
           qa.index++;
+          syncUrlAndState({ push: true });
           renderCurrentView();
         });
 
@@ -2936,15 +3380,26 @@
       // ============================================================
       // VIEW 5: FACHRECHNEN-TRAINER
       // ============================================================
-      function randInt(min, max) {
-        return Math.floor(Math.random() * (max - min + 1)) + min;
+      function generateSeed() {
+        return Math.floor(Math.random() * 900000) + 100000;
       }
 
-      function pick(arr) {
-        return arr[Math.floor(Math.random() * arr.length)];
+      function createSeededRng(seed) {
+        let a = (Number(seed) >>> 0) || 123456;
+        return function () {
+          a |= 0;
+          a = (a + 0x6D2B79F5) | 0;
+          let t = Math.imul(a ^ (a >>> 15), 1 | a);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
       }
 
-      function generateCalcProblem(type) {
+      function generateCalcProblem(type, seed = generateSeed()) {
+        const rng = createSeededRng(seed);
+        const randInt = (min, max) => Math.floor(rng() * (max - min + 1)) + min;
+        const pick = (arr) => arr[Math.floor(rng() * arr.length)];
+
         const chosen = type === "all"
           ? pick(["loss_pct", "reinmenge", "rohmenge", "portions", "mwst_brutto", "mwst_netto", "mwst_from_tax"])
           : type;
@@ -3092,7 +3547,9 @@
 
       function renderCalc(main) {
         if (!state.calcProblem) {
-          state.calcProblem = generateCalcProblem(state.calcType);
+          state.calcSeed = state.calcSeed || generateSeed();
+          state.calcProblem = generateCalcProblem(state.calcType, state.calcSeed);
+          state.calcInput = "";
           state.calcFeedback = null;
         }
         const prob = state.calcProblem;
@@ -3155,7 +3612,7 @@
 
             <div class="input-row">
               <div class="input-with-unit">
-                <input type="text" inputmode="decimal" class="text-input" id="calc-input" placeholder="Ergebnis (z. B. 22,5)" aria-label="Rechenergebnis" ${state.calcFeedback ? "disabled" : ""}>
+                <input type="text" inputmode="decimal" class="text-input" id="calc-input" value="${esc(state.calcInput)}" placeholder="Ergebnis (z. B. 22,5)" aria-label="Rechenergebnis" ${state.calcFeedback ? "disabled" : ""}>
                 <span class="unit-tag">${esc(prob.unit)}</span>
               </div>
               ${!state.calcFeedback ? `
@@ -3186,25 +3643,36 @@
 
         bindDropdown(main, "calc-type", (val) => {
           state.calcType = val;
-          state.calcProblem = generateCalcProblem(val);
+          state.calcSeed = generateSeed();
+          state.calcProblem = generateCalcProblem(val, state.calcSeed);
+          state.calcInput = "";
           state.calcFeedback = null;
+          syncUrlAndState({ push: true });
           renderCurrentView();
         });
 
         main.querySelector("#btn-toggle-formulas").addEventListener("click", () => {
           state.calcShowFormulas = !state.calcShowFormulas;
+          syncUrlAndState({ push: false });
           renderCurrentView();
         });
 
         main.querySelector("#btn-new-calc").addEventListener("click", () => {
-          state.calcProblem = generateCalcProblem(state.calcType);
+          state.calcSeed = generateSeed();
+          state.calcProblem = generateCalcProblem(state.calcType, state.calcSeed);
+          state.calcInput = "";
           state.calcFeedback = null;
+          syncUrlAndState({ push: true });
           renderCurrentView();
         });
 
         const input = main.querySelector("#calc-input");
         if (input && !state.calcFeedback) {
           setTimeout(() => input.focus(), 20);
+          input.addEventListener("input", () => {
+            state.calcInput = input.value;
+            saveUiState();
+          });
           input.addEventListener("keydown", (e) => {
             if (e.key === "Enter") {
               const btn = main.querySelector("#btn-check-calc");
@@ -3220,6 +3688,7 @@
             input.focus();
             return;
           }
+          state.calcInput = input.value;
           const ok = Math.abs(val - prob.answer) <= prob.tolerance;
           progress.calcSolved++;
           if (ok) {
@@ -3230,6 +3699,7 @@
           }
           saveProgress();
           state.calcFeedback = { ok, revealed: false };
+          saveUiState();
           renderCurrentView();
         });
 
@@ -3238,13 +3708,17 @@
           progress.calcStreak = 0;
           saveProgress();
           state.calcFeedback = { ok: false, revealed: true };
+          saveUiState();
           renderCurrentView();
         });
 
         const nextBtn = main.querySelector("#btn-next-calc");
         if (nextBtn) nextBtn.addEventListener("click", () => {
-          state.calcProblem = generateCalcProblem(state.calcType);
+          state.calcSeed = generateSeed();
+          state.calcProblem = generateCalcProblem(state.calcType, state.calcSeed);
+          state.calcInput = "";
           state.calcFeedback = null;
+          syncUrlAndState({ push: true });
           renderCurrentView();
         });
       }
@@ -3366,6 +3840,7 @@
 
         bindDropdown(main, "glossary-topic", (val) => {
           state.glossaryTopic = val;
+          syncUrlAndState({ push: true });
           renderCurrentView();
         });
 
@@ -3373,6 +3848,7 @@
         searchInput.addEventListener("input", () => {
           const pos = searchInput.selectionStart;
           state.searchQuery = searchInput.value;
+          syncUrlAndState({ push: false });
           renderCurrentView();
           const refreshed = document.getElementById("global-search-input");
           if (refreshed) {
@@ -3383,14 +3859,7 @@
 
         main.querySelectorAll("[data-preview-doc]").forEach(btn => {
           btn.addEventListener("click", () => {
-            const doc = (RESOURCES.documents || []).find(d => d.id === btn.getAttribute("data-preview-doc"));
-            if (!doc) return;
-            openModal({
-              title: doc.title,
-              wide: true,
-              bodyHtml: `<div style="display:flex; flex-direction:column; gap:10px;">${renderRawBlocksHtml(doc.blocks)}</div>`,
-              buttons: [{ label: "Schließen", variant: "btn-primary" }]
-            });
+            openDocPreviewModal(btn.getAttribute("data-preview-doc"), true);
           });
         });
       }
@@ -3408,12 +3877,46 @@
         applyNonBreakingText(main);
       }
 
-      // Initial Boot
+      // Browser Back/Forward & Manual Hash Navigation
+      function handleHashOrHistoryChange() {
+        const curHash = window.location.hash;
+        if (curHash === lastSyncedHash) return;
+        const parsed = parseHash(curHash);
+        if (!parsed) return;
+        closeAllDropdowns();
+        if (modalBackdrop.classList.contains("is-open")) closeModal(true);
+        applyParsedHash(parsed, loadUiState(), { isInitialBoot: false });
+        renderNav();
+        renderCurrentView();
+        syncUrlAndState({ push: false });
+        if (state.view === "search" && state.searchPreviewDocId) {
+          openDocPreviewModal(state.searchPreviewDocId, false);
+        }
+      }
+
+      window.addEventListener("hashchange", handleHashOrHistoryChange);
+      window.addEventListener("popstate", handleHashOrHistoryChange);
+      window.addEventListener("beforeunload", saveUiState);
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "hidden") saveUiState();
+      });
+
+      // Initial Boot (URL hash takes precedence over saved localStorage UI state)
+      const savedUi = loadUiState();
+      const initialHash = parseHash(window.location.hash);
+      if (savedUi) hydrateFromSavedState(savedUi);
+      if (initialHash) applyParsedHash(initialHash, savedUi, { isInitialBoot: true });
+      if (!state.cardDeck.length) rebuildCardDeck(false);
+
       renderNav();
       updateReadinessIndicators();
-      rebuildCardDeck(false);
       renderCurrentView();
+      syncUrlAndState({ push: false });
       applyNonBreakingText(document.body);
+
+      if (state.view === "search" && state.searchPreviewDocId) {
+        openDocPreviewModal(state.searchPreviewDocId, false);
+      }
     })();
   </script>
 </body>
