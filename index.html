@@ -6,13 +6,18 @@
   <title>BS03 Learn – Prüfungsvorbereitung Lernfeld-Klausur (Köchin / Koch)</title>
   <meta name="description" content="Kompakte, kostenlose Lern-App für die Lernfeld-Klausur an der BS03 Hamburg (2. Lehrjahr Köchin/Koch): Lernzettel, Karteikarten, Quiz & Klausur-Simulation, Fachrechnen-Trainer und Glossar zu Fisch, Fleisch, Saucen & Fonds.">
   <meta name="theme-color" content="#111315">
+  <link rel="canonical" href="https://bs03learn.vercel.app/">
 
   <!-- Open Graph -->
+  <meta property="og:site_name" content="BS03 Learn">
+  <meta property="og:url" content="https://bs03learn.vercel.app/">
   <meta property="og:title" content="BS03 Learn – Lernfeld-Klausur Vorbereitung">
   <meta property="og:description" content="Lernzettel, Karteikarten, Klausur-Simulation und Fachrechnen-Trainer für Fisch, Fleisch, Saucen & Fonds (BS03 Hamburg).">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="de_DE">
-  <meta property="og:image" content="assets/og-thumb.jpg">
+  <meta property="og:image" content="https://bs03learn.vercel.app/assets/og-thumb.jpg?v=2">
+  <meta property="og:image:secure_url" content="https://bs03learn.vercel.app/assets/og-thumb.jpg?v=2">
+  <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="BS03 Learn – Kulinarischer Arbeitsplatz mit Kupferpfanne, Kochmesser und Notizbuch">
@@ -21,7 +26,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="BS03 Learn – Lernfeld-Klausur Vorbereitung">
   <meta name="twitter:description" content="Lernzettel, Karteikarten, Klausur-Simulation und Fachrechnen-Trainer für die BS03 Hamburg.">
-  <meta name="twitter:image" content="assets/og-thumb.jpg">
+  <meta name="twitter:image" content="https://bs03learn.vercel.app/assets/og-thumb.jpg?v=2">
 
   <!-- Inline SVG Favicon -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23171a1e'/%3E%3Cpath d='M18 44h28M22 44V28a10 10 0 0 1 20 0v16M28 20a4 4 0 0 1 8 0' fill='none' stroke='%23c88a4b' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
@@ -1584,6 +1589,50 @@
           .replace(/'/g, "&#39;");
       }
 
+      const NBSP = "\u00A0";
+      const NBSP_UNITS = "g|kg|mg|l|ml|cl|dl|cm|mm|m|km|min|Min\\.|Std\\.|h|Sek\\.|s|EL|TL|Msp\\.|Stk\\.|Stück|Pers\\.|Port\\.|Portionen|Grad|Gramm|Liter|Meter|Metern|Zentimeter|Zentimetern|Minuten|Stunden|Tage|Tagen|Wochen|Monate|Jahre|Jahren|Euro|Prozent|kcal|kJ|Punkte|Fragen|Karten|°C|°|%|€|‰";
+      const RE_NUM_UNIT = new RegExp(`(\\d|[½¼¾⅓⅔]) +(${NBSP_UNITS})(?![A-Za-zÄÖÜäöüß])`, "g");
+      const RE_DE_ABBR = /\b([zduvso])\.\s+([Bhaäou])\./g;
+      const RE_PREFIX_NUM = /(?:^|(?<=[\s(\[„"']))(ca\.|max\.|min\.|mind\.|Nr\.|Abs\.|Art\.|LF|BS|Block|Stufe|Klasse|Teil|Aufgabe|Beispiel|Kapitel|Punkt|§) +(?=\d)/g;
+      const RE_ORDINAL_NOUN = /\b(\d+\.) +(Lehrjahr|Ausbildungsjahr|Block|Jahr|Klasse|Teil|Schritt|Platz|Wahl)\b/g;
+      const RE_RATIO = /(\d+(?:\/\d+)?) +: +(\d+(?:\/\d+)?)/g;
+      const RE_NUM_RANGE = /(\d) +([–-]) +(\d)/g;
+
+      function formatNonBreakingText(text) {
+        if (!text || text.indexOf(" ") === -1) return text;
+        return text
+          .replace(RE_NUM_UNIT, `$1${NBSP}$2`)
+          .replace(RE_DE_ABBR, `$1.${NBSP}$2.`)
+          .replace(RE_PREFIX_NUM, `$1${NBSP}`)
+          .replace(RE_ORDINAL_NOUN, `$1${NBSP}$2`)
+          .replace(RE_RATIO, `$1${NBSP}:${NBSP}$2`)
+          .replace(RE_NUM_RANGE, `$1${NBSP}$2${NBSP}$3`);
+      }
+
+      function applyNonBreakingText(root) {
+        if (!root) return;
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+          acceptNode(node) {
+            const p = node.parentNode;
+            if (!p) return NodeFilter.FILTER_REJECT;
+            const tag = p.nodeName;
+            if (tag === "SCRIPT" || tag === "STYLE" || tag === "TEXTAREA" || tag === "INPUT") {
+              return NodeFilter.FILTER_REJECT;
+            }
+            return node.nodeValue && node.nodeValue.indexOf(" ") !== -1
+              ? NodeFilter.FILTER_ACCEPT
+              : NodeFilter.FILTER_SKIP;
+          }
+        });
+        let node;
+        while ((node = walker.nextNode())) {
+          const updated = formatNonBreakingText(node.nodeValue);
+          if (updated !== node.nodeValue) {
+            node.nodeValue = updated;
+          }
+        }
+      }
+
       function fmtNum(val, decimals = 2) {
         return Number(val).toLocaleString("de-DE", {
           minimumFractionDigits: decimals,
@@ -1636,9 +1685,9 @@
         const sidePct = document.getElementById("sidebar-readiness-pct");
         const sideBar = document.getElementById("sidebar-readiness-bar");
         const mobPct = document.getElementById("mobile-readiness-pct");
-        if (sidePct) sidePct.textContent = pct + " %";
+        if (sidePct) sidePct.textContent = pct + NBSP + "%";
         if (sideBar) sideBar.style.width = pct + "%";
-        if (mobPct) mobPct.textContent = pct + " %";
+        if (mobPct) mobPct.textContent = pct + NBSP + "%";
       }
 
       // Skeleton Image Helper
@@ -1801,6 +1850,7 @@
         });
         modalBackdrop.classList.add("is-open");
         modalBackdrop.setAttribute("aria-hidden", "false");
+        applyNonBreakingText(modalDialog);
         setTimeout(() => modalCloseBtn.focus(), 30);
       }
 
@@ -3355,6 +3405,7 @@
         else if (state.view === "quiz") renderQuiz(main);
         else if (state.view === "calc") renderCalc(main);
         else if (state.view === "search") renderSearch(main);
+        applyNonBreakingText(main);
       }
 
       // Initial Boot
@@ -3362,6 +3413,7 @@
       updateReadinessIndicators();
       rebuildCardDeck(false);
       renderCurrentView();
+      applyNonBreakingText(document.body);
     })();
   </script>
 </body>
